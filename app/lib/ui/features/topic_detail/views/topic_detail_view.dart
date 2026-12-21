@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../domain/models/knowledge_topic.dart';
 import '../../home/view_models/home_view_model.dart';
@@ -83,6 +84,28 @@ class TopicDetailView extends StatelessWidget {
                 _SectionCard(
                   title: 'Small Conceptual Example (${topic.exampleLanguage})',
                   icon: Icons.code,
+                  trailing: IconButton(
+                    tooltip: 'Copy code example',
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    icon: const Icon(Icons.copy_outlined, size: 18),
+                    onPressed: () async {
+                      await Clipboard.setData(
+                        ClipboardData(text: topic.exampleCode),
+                      );
+                      if (!context.mounted) {
+                        return;
+                      }
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Code example copied to clipboard.'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    },
+                  ),
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
@@ -162,11 +185,13 @@ class _SectionCard extends StatelessWidget {
     required this.title,
     required this.icon,
     required this.child,
+    this.trailing,
   });
 
   final String title;
   final IconData icon;
   final Widget child;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -196,6 +221,7 @@ class _SectionCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (trailing != null) trailing!,
               ],
             ),
             const SizedBox(height: 10),
