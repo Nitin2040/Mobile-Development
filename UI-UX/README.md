@@ -10,7 +10,7 @@ Concepts focused on designing intuitive, accessible, and responsive mobile inter
 
 | Topic | Level | File |
 | --- | --- | --- |
-| *(No topics yet — be the first to contribute!)* | — | — |
+| Touch Targets & Thumb Zone | Beginner | [`touch-targets-and-thumb-zone.md`](./touch-targets-and-thumb-zone.md) |
 
 ---
 

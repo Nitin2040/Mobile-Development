@@ -10,7 +10,7 @@ Concepts covering mobile app performance fundamentals, testing and release pipel
 
 | Topic | Level | File |
 | --- | --- | --- |
-| *(No topics yet — be the first to contribute!)* | — | — |
+| APK vs. AAB vs. IPA | Beginner | [`apk-vs-aab-vs-ipa.md`](./apk-vs-aab-vs-ipa.md) |
 
 ---
 

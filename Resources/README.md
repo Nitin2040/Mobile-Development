@@ -9,6 +9,7 @@ Templates, cross-category cheat sheets, glossaries, and curated learning guides 
 | Resource | Description |
 | --- | --- |
 | [`TOPIC_TEMPLATE.md`](./TOPIC_TEMPLATE.md) | Standard Markdown template for contributing a new topic article |
+| [`mobile-dev-glossary.md`](./mobile-dev-glossary.md) | Plain-English definitions of core mobile development terms |
 
 ---
 

@@ -1,0 +1,31 @@
+# Changelog
+
+All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
+
+## 2026-12-21
+
+### Knowledge Base
+- Added all 7 foundational concept guides matching `Resources/TOPIC_TEMPLATE.md`:
+  - `Android/activity-lifecycle.md`
+  - `iOS/arc-memory-management.md`
+  - `Cross-Platform/flutter-widget-tree.md`
+  - `UI-UX/touch-targets-and-thumb-zone.md`
+  - `App-Architecture/mvc-mvp-mvvm-compared.md`
+  - `Deployment/apk-vs-aab-vs-ipa.md`
+  - `Resources/mobile-dev-glossary.md`
+- Updated all 7 category `README.md` index tables with direct links.
+
+### Flutter Companion App (`app/`)
+- Added `TopicQuizQuestion` and `QuizScore` models and 14 self-check quiz questions across all topics.
+- Added daily featured concept rotation, level filtering (`All` / `Beginner` / `Intermediate`), previous/next topic navigation, personal study notes, quiz score tracking, and Markdown summary sharing.
+- Added unit tests and `app/test/home_view_widget_test.dart`.
+
+### Interactive Web Preview (`preview/`)
+- Added 4-tab bottom navigation (`Explore`, `Quiz`, `Contribute`, `Progress`).
+- Added **Daily Featured Concept** card, level filter chips, sort selector, and reading streak tracking persisted in `localStorage`.
+- Added interactive **Quick Knowledge Check** inside each topic and a cross-topic **Practice Quiz** tab with category filtering.
+- Added **Markdown Topic Builder** (live preview + Copy `.md` + Download `.md`) matching `Resources/TOPIC_TEMPLATE.md`.
+- Added **Progress Dashboard** with per-category breakdown, study report export, and reset controls.
+
+### Automation & CI
+- Added `.github/workflows/daily-check.yml` to run automated repository and preview health checks every day at 06:30 UTC (12:00 PM IST).

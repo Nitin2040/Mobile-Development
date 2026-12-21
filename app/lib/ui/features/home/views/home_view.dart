@@ -59,6 +59,7 @@ class _HomeViewState extends State<HomeView> {
         final theme = Theme.of(context);
         final categories = vm.categories;
         final topics = vm.visibleTopics;
+        final featured = vm.dailyFeaturedTopic;
 
         return Scaffold(
           appBar: AppBar(
@@ -98,8 +99,17 @@ class _HomeViewState extends State<HomeView> {
                       completedCount: vm.completedCount,
                       totalCount: vm.totalTopicCount,
                       bookmarkCount: vm.bookmarkCount,
+                      quizzesTakenCount: vm.quizzesTakenCount,
                       progress: vm.completionProgress,
                     ),
+                    if (featured != null) ...[
+                      const SizedBox(height: 14),
+                      _DailyFeaturedCard(
+                        topic: featured,
+                        category: vm.categoryById(featured.categoryId),
+                        onTap: () => _openTopic(featured),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     TextField(
                       controller: _searchController,
@@ -118,6 +128,27 @@ class _HomeViewState extends State<HomeView> {
                                 icon: const Icon(Icons.close),
                               ),
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilterChip(
+                          label: const Text('All Levels'),
+                          selected: vm.selectedLevel == null,
+                          onSelected: (_) => vm.setLevelFilter(null),
+                        ),
+                        ...TopicLevel.values.map(
+                          (level) => FilterChip(
+                            label: Text(level.label),
+                            selected: vm.selectedLevel == level,
+                            onSelected: (_) => vm.setLevelFilter(
+                              vm.selectedLevel == level ? null : level,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 20),
                     Text(
@@ -194,7 +225,7 @@ class _HomeViewState extends State<HomeView> {
                             Text(
                               vm.showBookmarksOnly
                                   ? 'No bookmarked topics match your filter.'
-                                  : 'No concepts found for "${vm.searchQuery}".',
+                                  : 'No concepts found matching your filters.',
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
@@ -230,12 +261,14 @@ class _HeroProgressCard extends StatelessWidget {
     required this.completedCount,
     required this.totalCount,
     required this.bookmarkCount,
+    required this.quizzesTakenCount,
     required this.progress,
   });
 
   final int completedCount;
   final int totalCount;
   final int bookmarkCount;
+  final int quizzesTakenCount;
   final double progress;
 
   @override
@@ -277,13 +310,87 @@ class _HeroProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '$completedCount of $totalCount read • $bookmarkCount saved',
+            '$completedCount of $totalCount read • $bookmarkCount saved • $quizzesTakenCount quizzes done',
             style: theme.textTheme.bodySmall?.copyWith(
               color: scheme.onPrimaryContainer,
               fontWeight: FontWeight.w500,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DailyFeaturedCard extends StatelessWidget {
+  const _DailyFeaturedCard({
+    required this.topic,
+    required this.category,
+    required this.onTap,
+  });
+
+  final KnowledgeTopic topic;
+  final TopicCategory? category;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Card(
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      color: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'DAILY FEATURED CONCEPT • ${category?.title ?? 'Hub'}',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.4,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      topic.title,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      topic.summary,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: scheme.primary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -102,6 +102,27 @@ class KnowledgeSeedService {
           'Never assume an app stays alive while backgrounded.',
           'Save critical UI state before leaving the foreground.',
         ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt:
+                'Which callback runs when an Activity becomes partially obscured by another window?',
+            options: ['onCreate()', 'onPause()', 'onDestroy()'],
+            correctIndex: 1,
+            explanation:
+                'onPause() fires as soon as the Activity loses focus so you can pause lightweight foreground work like video playback.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Why should you avoid storing an Activity in a static field?',
+            options: [
+              'It makes compilation slower',
+              'It can leak memory by preventing garbage collection',
+              'Activities cannot be referenced from Kotlin',
+            ],
+            correctIndex: 1,
+            explanation:
+                'A static reference keeps the destroyed Activity alive in memory long after the user leaves the screen.',
+          ),
+        ],
       ),
       KnowledgeTopic(
         id: 'ios-arc-memory-management',
@@ -143,6 +164,27 @@ class KnowledgeSeedService {
           'ARC runs at compile time, not as a stop-the-world garbage collector.',
           'Break parent-child cycles with weak references.',
         ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt:
+                'What happens when an object\'s strong reference count drops to 0 under ARC?',
+            options: [
+              'It waits for a periodic stop-the-world scan',
+              'Swift calls deinit and frees its memory immediately',
+              'It converts into a weak reference',
+            ],
+            correctIndex: 1,
+            explanation:
+                'ARC tracks reference counts at compile time and deallocates the instance immediately once count reaches zero.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'How do you usually break a retain cycle inside an escaping closure?',
+            options: ['Capture [weak self]', 'Use global variables', 'Call super.init()'],
+            correctIndex: 0,
+            explanation:
+                'A weak capture lets the closure reference self without incrementing its retain count.',
+          ),
+        ],
       ),
       KnowledgeTopic(
         id: 'flutter-widget-tree',
@@ -183,6 +225,26 @@ class KnowledgeSeedService {
           'Keep build() fast, pure, and side-effect free.',
           'Use const constructors so Flutter can skip unnecessary work.',
         ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Which Flutter tree actually handles layout measurement and painting?',
+            options: ['Widget tree', 'Element tree', 'RenderObject tree'],
+            correctIndex: 2,
+            explanation:
+                'Widgets are immutable blueprints and Elements manage lifecycle/diffing; RenderObjects measure and paint pixels.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Why are const constructors recommended in Flutter?',
+            options: [
+              'They allow Flutter to skip rebuilding unchanged subtrees',
+              'They enable network calls inside build()',
+              'They replace StatefulWidget completely',
+            ],
+            correctIndex: 0,
+            explanation:
+                'Compile-time constant widgets are canonicalized, letting Flutter short-circuit unnecessary work during rebuilds.',
+          ),
+        ],
       ),
       KnowledgeTopic(
         id: 'ui-touch-targets',
@@ -218,6 +280,26 @@ IconButton(
         quickSummary: [
           'Target 44–48 logical units minimum for every interactive control.',
           'Optimize primary flows for comfortable one-handed reach.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'What is the recommended minimum touch target size on Android Material Design?',
+            options: ['24 × 24 dp', '32 × 32 dp', '48 × 48 dp'],
+            correctIndex: 2,
+            explanation:
+                'Material guidelines recommend at least 48 × 48 dp (and Apple HIG recommends 44 × 44 pt) for reliable fingertip taps.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Where should frequent primary mobile actions generally live?',
+            options: [
+              'In the bottom natural thumb arc',
+              'In the very top-left corner',
+              'Hidden inside nested menus',
+            ],
+            correctIndex: 0,
+            explanation:
+                'Placing key navigation and primary actions near the bottom improves comfortable one-handed reach.',
+          ),
         ],
       ),
       KnowledgeTopic(
@@ -258,6 +340,22 @@ IconButton(
           'Keep Views lean and reactive.',
           'Test ViewModels independently as plain Dart classes.',
         ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'In MVVM, which layer hides whether data comes from memory, DB, or network?',
+            options: ['View', 'Repository', 'Widget Theme'],
+            correctIndex: 1,
+            explanation:
+                'Repositories abstract data sources so ViewModels and Views stay clean and easy to test.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Which object should NOT be stored inside a ViewModel?',
+            options: ['Presentation state', 'BuildContext or widget references', 'Repository references'],
+            correctIndex: 1,
+            explanation:
+                'Keeping BuildContext out of ViewModels prevents leaks and allows fast pure-Dart unit tests.',
+          ),
+        ],
       ),
       KnowledgeTopic(
         id: 'deploy-apk-aab-ipa',
@@ -291,6 +389,22 @@ flutter build ipa --release''',
           'Use APKs for quick local installs; upload AABs to Google Play.',
           'Always code-sign release binaries before distribution.',
         ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Which format should you upload to Google Play for optimized per-device delivery?',
+            options: ['APK', 'AAB', 'IPA'],
+            correctIndex: 1,
+            explanation:
+                'Android App Bundles (AAB) let Google Play generate tailored, smaller APKs for each device configuration.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Which archive format distributes signed iOS builds via TestFlight?',
+            options: ['IPA', 'AAB', 'DMG'],
+            correctIndex: 0,
+            explanation:
+                'An IPA is the signed iOS App Store Package uploaded to App Store Connect and TestFlight.',
+          ),
+        ],
       ),
       KnowledgeTopic(
         id: 'res-mobile-glossary',
@@ -320,6 +434,26 @@ flutter build ipa --release''',
         ],
         quickSummary: [
           'Focus on concepts first—platform vocabulary maps cleanly once fundamentals click.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Roughly how much time is available per frame to maintain a smooth 60 FPS?',
+            options: ['8.3 ms', '16.6 ms', '50 ms'],
+            correctIndex: 1,
+            explanation:
+                '1000 ms divided by 60 frames is ~16.6 ms per frame (and ~8.3 ms per frame at 120 FPS).',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Why should layouts use dp/pt instead of raw physical pixels (px)?',
+            options: [
+              'Logical units stay physically consistent across screen densities',
+              'Physical pixels are unsupported on iOS',
+              'dp/pt disables scrolling',
+            ],
+            correctIndex: 0,
+            explanation:
+                'Density-independent units scale cleanly so buttons feel the same real-world size on every screen.',
+          ),
         ],
       ),
     ];

@@ -57,6 +57,7 @@ Mobile-Development/
 │   └── README.md
 ├── preview/                 # Zero-dependency live web preview mirroring app/
 ├── CONTRIBUTING.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── ROADMAP.md
 └── README.md

@@ -10,7 +10,7 @@ Concepts explaining how iOS apps work — from app and view lifecycles to Swift/
 
 | Topic | Level | File |
 | --- | --- | --- |
-| *(No topics yet — be the first to contribute!)* | — | — |
+| ARC Memory Management | Beginner | [`arc-memory-management.md`](./arc-memory-management.md) |
 
 ---
 

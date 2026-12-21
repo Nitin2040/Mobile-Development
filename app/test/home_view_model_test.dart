@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile_dev_knowledge_hub/data/repositories/knowledge_repository.dart';
+import 'package:mobile_dev_knowledge_hub/domain/models/knowledge_topic.dart';
 import 'package:mobile_dev_knowledge_hub/ui/features/home/view_models/home_view_model.dart';
 
 void main() {
@@ -19,16 +20,30 @@ void main() {
       expect(viewModel.visibleTopics.first.id, 'ios-arc-memory-management');
     });
 
-    test('notifies listeners when search query or theme changes', () {
+    test('filters visible topics by difficulty level', () {
+      viewModel.setLevelFilter(TopicLevel.intermediate);
+      expect(viewModel.visibleTopics, isNotEmpty);
+      expect(
+        viewModel.visibleTopics.every(
+          (topic) => topic.level == TopicLevel.intermediate,
+        ),
+        isTrue,
+      );
+    });
+
+    test('notifies listeners when search query, note, or theme changes', () {
       var notifications = 0;
       viewModel.addListener(() => notifications++);
 
       viewModel.updateSearchQuery('mvvm');
       expect(viewModel.visibleTopics.length, 1);
 
+      viewModel.saveNote('arch-mvvm-explained', 'Keep Views thin.');
+      expect(viewModel.notesCount, 1);
+
       viewModel.toggleThemeMode();
       expect(viewModel.isDarkMode, isTrue);
-      expect(notifications, 2);
+      expect(notifications, 3);
     });
   });
 }

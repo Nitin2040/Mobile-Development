@@ -10,7 +10,7 @@ Concepts explaining how Android apps work under the hood — from core component
 
 | Topic | Level | File |
 | --- | --- | --- |
-| *(No topics yet — be the first to contribute!)* | — | — |
+| Activity Lifecycle | Beginner | [`activity-lifecycle.md`](./activity-lifecycle.md) |
 
 ---
 

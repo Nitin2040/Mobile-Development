@@ -10,7 +10,7 @@ Concepts explaining how mobile apps organize code, manage state, talk to backend
 
 | Topic | Level | File |
 | --- | --- | --- |
-| *(No topics yet — be the first to contribute!)* | — | — |
+| MVVM Explained | Intermediate | [`mvc-mvp-mvvm-compared.md`](./mvc-mvp-mvvm-compared.md) |
 
 ---
 

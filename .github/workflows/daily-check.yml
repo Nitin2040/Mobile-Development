@@ -1,0 +1,44 @@
+name: Daily Health Check
+
+on:
+  schedule:
+    # Runs daily at 06:30 UTC (12:00 PM IST)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  verify-hub:
+    name: Verify Knowledge Hub & Preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required category folders exist
+        run: |
+          for dir in Android iOS Cross-Platform UI-UX App-Architecture Deployment Resources; do
+            test -d "$dir" || (echo "Missing folder: $dir" && exit 1)
+          done
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate preview JavaScript syntax
+        run: |
+          node --check preview/app.js
+          node --check preview/serve.js
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Analyze & test Flutter app
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test

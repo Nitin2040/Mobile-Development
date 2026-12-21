@@ -9,6 +9,31 @@ enum TopicLevel {
   final String label;
 }
 
+/// Self-check multiple-choice question attached to a concept topic.
+class TopicQuizQuestion {
+  const TopicQuizQuestion({
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    required this.explanation,
+  });
+
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+  final String explanation;
+}
+
+/// Recorded result for a topic's quick knowledge check.
+class QuizScore {
+  const QuizScore({required this.correct, required this.total});
+
+  final int correct;
+  final int total;
+
+  bool get isPerfect => total > 0 && correct == total;
+}
+
 /// Immutable domain model representing a single Markdown concept article.
 ///
 /// Fields intentionally mirror `Resources/TOPIC_TEMPLATE.md` so the app and
@@ -29,6 +54,7 @@ class KnowledgeTopic {
     required this.exampleLanguage,
     required this.commonMistakes,
     required this.quickSummary,
+    this.quizQuestions = const <TopicQuizQuestion>[],
   });
 
   final String id;
@@ -45,4 +71,5 @@ class KnowledgeTopic {
   final String exampleLanguage;
   final List<String> commonMistakes;
   final List<String> quickSummary;
+  final List<TopicQuizQuestion> quizQuestions;
 }

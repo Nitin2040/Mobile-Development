@@ -92,6 +92,28 @@ const TOPICS = [
       "Never assume an app stays alive while backgrounded.",
       "Save critical UI state before leaving the foreground.",
     ],
+    quizQuestions: [
+      {
+        prompt:
+          "Which callback runs when an Activity becomes partially obscured by another window?",
+        options: ["onCreate()", "onPause()", "onDestroy()"],
+        correctIndex: 1,
+        explanation:
+          "onPause() fires as soon as the Activity loses focus so you can pause lightweight foreground work like video playback.",
+      },
+      {
+        prompt:
+          "Why should you avoid storing an Activity in a static field?",
+        options: [
+          "It makes compilation slower",
+          "It can leak memory by preventing garbage collection",
+          "Activities cannot be referenced from Kotlin",
+        ],
+        correctIndex: 1,
+        explanation:
+          "A static reference keeps the destroyed Activity alive in memory long after the user leaves the screen.",
+      },
+    ],
   },
   {
     id: "ios-arc-memory-management",
@@ -124,6 +146,32 @@ const TOPICS = [
       "ARC runs at compile time, not as a stop-the-world garbage collector.",
       "Break parent-child cycles with weak references.",
     ],
+    quizQuestions: [
+      {
+        prompt:
+          "What happens when an object's strong reference count drops to 0 under ARC?",
+        options: [
+          "It waits for a periodic stop-the-world scan",
+          "Swift calls deinit and frees its memory immediately",
+          "It converts into a weak reference",
+        ],
+        correctIndex: 1,
+        explanation:
+          "ARC tracks reference counts at compile time and deallocates the instance immediately once count reaches zero.",
+      },
+      {
+        prompt:
+          "How do you usually break a retain cycle inside an escaping closure?",
+        options: [
+          "Capture [weak self]",
+          "Use global variables",
+          "Call super.init()",
+        ],
+        correctIndex: 0,
+        explanation:
+          "A weak capture lets the closure reference self without incrementing its retain count.",
+      },
+    ],
   },
   {
     id: "flutter-widget-tree",
@@ -154,6 +202,27 @@ const TOPICS = [
     quickSummary: [
       "Keep build() fast, pure, and side-effect free.",
       "Use const constructors so Flutter can skip unnecessary work.",
+    ],
+    quizQuestions: [
+      {
+        prompt:
+          "Which Flutter tree actually handles layout measurement and painting?",
+        options: ["Widget tree", "Element tree", "RenderObject tree"],
+        correctIndex: 2,
+        explanation:
+          "Widgets are immutable blueprints and Elements manage lifecycle/diffing; RenderObjects measure and paint pixels.",
+      },
+      {
+        prompt: "Why are const constructors recommended in Flutter?",
+        options: [
+          "They allow Flutter to skip rebuilding unchanged subtrees",
+          "They enable network calls inside build()",
+          "They replace StatefulWidget completely",
+        ],
+        correctIndex: 0,
+        explanation:
+          "Compile-time constant widgets are canonicalized, letting Flutter short-circuit unnecessary work during rebuilds.",
+      },
     ],
   },
   {
@@ -186,6 +255,28 @@ const TOPICS = [
       "Target 44–48 logical units minimum for every interactive control.",
       "Optimize primary flows for comfortable one-handed reach.",
     ],
+    quizQuestions: [
+      {
+        prompt:
+          "What is the recommended minimum touch target size on Android Material Design?",
+        options: ["24 × 24 dp", "32 × 32 dp", "48 × 48 dp"],
+        correctIndex: 2,
+        explanation:
+          "Material guidelines recommend at least 48 × 48 dp (and Apple HIG recommends 44 × 44 pt) for reliable fingertip taps.",
+      },
+      {
+        prompt:
+          "Where should frequent primary mobile actions generally live?",
+        options: [
+          "In the bottom natural thumb arc",
+          "In the very top-left corner",
+          "Hidden inside nested menus",
+        ],
+        correctIndex: 0,
+        explanation:
+          "Placing key navigation and primary actions near the bottom improves comfortable one-handed reach.",
+      },
+    ],
   },
   {
     id: "arch-mvvm-explained",
@@ -216,6 +307,27 @@ const TOPICS = [
     quickSummary: [
       "Keep Views lean and reactive.",
       "Test ViewModels independently as plain Dart classes.",
+    ],
+    quizQuestions: [
+      {
+        prompt:
+          "In MVVM, which layer hides whether data comes from memory, DB, or network?",
+        options: ["View", "Repository", "Widget Theme"],
+        correctIndex: 1,
+        explanation:
+          "Repositories abstract data sources so ViewModels and Views stay clean and easy to test.",
+      },
+      {
+        prompt: "Which object should NOT be stored inside a ViewModel?",
+        options: [
+          "Presentation state",
+          "BuildContext or widget references",
+          "Repository references",
+        ],
+        correctIndex: 1,
+        explanation:
+          "Keeping BuildContext out of ViewModels prevents leaks and allows fast pure-Dart unit tests.",
+      },
     ],
   },
   {
@@ -248,6 +360,24 @@ const TOPICS = [
       "Use APKs for quick local installs; upload AABs to Google Play.",
       "Always code-sign release binaries before distribution.",
     ],
+    quizQuestions: [
+      {
+        prompt:
+          "Which format should you upload to Google Play for optimized per-device delivery?",
+        options: ["APK", "AAB", "IPA"],
+        correctIndex: 1,
+        explanation:
+          "Android App Bundles (AAB) let Google Play generate tailored, smaller APKs for each device configuration.",
+      },
+      {
+        prompt:
+          "Which archive format distributes signed iOS builds via TestFlight?",
+        options: ["IPA", "AAB", "DMG"],
+        correctIndex: 0,
+        explanation:
+          "An IPA is the signed iOS App Store Package uploaded to App Store Connect and TestFlight.",
+      },
+    ],
   },
   {
     id: "res-mobile-glossary",
@@ -277,19 +407,60 @@ const TOPICS = [
     quickSummary: [
       "Focus on concepts first—platform vocabulary maps cleanly once fundamentals click.",
     ],
+    quizQuestions: [
+      {
+        prompt:
+          "Roughly how much time is available per frame to maintain a smooth 60 FPS?",
+        options: ["8.3 ms", "16.6 ms", "50 ms"],
+        correctIndex: 1,
+        explanation:
+          "1000 ms divided by 60 frames is ~16.6 ms per frame (and ~8.3 ms per frame at 120 FPS).",
+      },
+      {
+        prompt:
+          "Why should layouts use dp/pt instead of raw physical pixels (px)?",
+        options: [
+          "Logical units stay physically consistent across screen densities",
+          "Physical pixels are unsupported on iOS",
+          "dp/pt disables scrolling",
+        ],
+        correctIndex: 0,
+        explanation:
+          "Density-independent units scale cleanly so buttons feel the same real-world size on every screen.",
+      },
+    ],
   },
 ];
 
-const STORAGE_KEY = "mobile_dev_hub_preview_state_v1";
+const STORAGE_KEY = "mobile_dev_hub_preview_state_v2";
+
+function getTodayKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+    now.getDate()
+  ).padStart(2, "0")}`;
+}
+
+function getDailyFeaturedTopic() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 1);
+  const diffDays = Math.floor((now - start) / 86400000);
+  return TOPICS[Math.abs(diffDays) % TOPICS.length];
+}
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw =
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("mobile_dev_hub_preview_state_v1");
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
         bookmarks: new Set(parsed.bookmarks || []),
         completed: new Set(parsed.completed || []),
+        notes: parsed.notes || {},
+        quizScores: parsed.quizScores || {},
+        streak: parsed.streak || { count: 0, lastDate: null },
         theme: parsed.theme || "light",
         phoneFrame: parsed.phoneFrame !== false,
       };
@@ -300,6 +471,9 @@ function loadState() {
   return {
     bookmarks: new Set(),
     completed: new Set(),
+    notes: {},
+    quizScores: {},
+    streak: { count: 0, lastDate: null },
     theme: "light",
     phoneFrame: true,
   };
@@ -307,13 +481,39 @@ function loadState() {
 
 const persisted = loadState();
 const state = {
-  route: { name: "home" },
+  tab: "explore",
+  route: { name: "tab", tab: "explore" },
   searchQuery: "",
+  levelFilter: "All",
+  sortBy: "default",
   showBookmarksOnly: false,
   bookmarks: persisted.bookmarks,
   completed: persisted.completed,
+  notes: persisted.notes,
+  quizScores: persisted.quizScores,
+  streak: persisted.streak,
   theme: persisted.theme,
   phoneFrame: persisted.phoneFrame,
+  topicQuizSelections: {},
+  practiceQuiz: {
+    categoryId: "all",
+    items: [],
+    answers: {},
+  },
+  builder: {
+    title: "Main Thread & ANR",
+    categoryId: "android",
+    level: "Beginner",
+    readTime: "4",
+    bigIdea:
+      "Think of the Main Thread like a single cashier at a busy store. If one customer takes five minutes to count coins, everyone else waits in a frozen line.",
+    steps:
+      "Android renders frames and dispatches touch events on the Main Thread.\nBlocking it for ~5 seconds triggers an Application Not Responding (ANR) dialog.\nMove heavy disk, JSON, or network work onto background coroutines or isolates.",
+    codeLanguage: "kotlin",
+    code: "lifecycleScope.launch(Dispatchers.IO) {\n    val profile = repository.loadProfile()\n    withContext(Dispatchers.Main) { render(profile) }\n}",
+    summary:
+      "Keep UI thread work lightweight.\nOffload I/O and heavy CPU work to background threads.",
+  },
 };
 
 function saveState() {
@@ -323,6 +523,9 @@ function saveState() {
       JSON.stringify({
         bookmarks: [...state.bookmarks],
         completed: [...state.completed],
+        notes: state.notes,
+        quizScores: state.quizScores,
+        streak: state.streak,
         theme: state.theme,
         phoneFrame: state.phoneFrame,
       })
@@ -332,12 +535,31 @@ function saveState() {
   }
 }
 
+function recordStudyActivity() {
+  const today = getTodayKey();
+  if (state.streak.lastDate === today) return;
+  const yesterdayDate = new Date();
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterday = `${yesterdayDate.getFullYear()}-${String(
+    yesterdayDate.getMonth() + 1
+  ).padStart(2, "0")}-${String(yesterdayDate.getDate()).padStart(2, "0")}`;
+
+  if (state.streak.lastDate === yesterday) {
+    state.streak.count += 1;
+  } else {
+    state.streak.count = 1;
+  }
+  state.streak.lastDate = today;
+}
+
 const mainEl = document.getElementById("main-content");
 const backBtn = document.getElementById("back-btn");
+const shareBtn = document.getElementById("share-btn");
 const titleEl = document.getElementById("app-title");
 const subtitleEl = document.getElementById("app-subtitle");
 const themeToggle = document.getElementById("theme-toggle");
 const layoutToggle = document.getElementById("layout-toggle");
+const bottomNav = document.getElementById("bottom-nav");
 const toastEl = document.getElementById("toast");
 
 let toastTimer;
@@ -345,7 +567,7 @@ function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
 }
 
 function escapeHtml(text) {
@@ -364,6 +586,73 @@ function findTopic(id) {
   return TOPICS.find((t) => t.id === id);
 }
 
+function buildMarkdownSummary(topic) {
+  const cat = findCategory(topic.categoryId);
+  const folder = cat ? cat.folderName : "General";
+  const bullets = topic.quickSummary.map((line) => `- ${line}`).join("\n");
+  return `# ${topic.title}\n\n> Category: \`${folder}\` • Level: ${topic.level} • ${topic.readTimeMinutes} min read\n\n**Big Idea:** ${topic.bigIdea}\n\n## Quick Summary\n${bullets}\n\nFile: \`${folder}/${topic.fileName}\``;
+}
+
+function buildFullMarkdownTemplate() {
+  const b = state.builder;
+  const cat = findCategory(b.categoryId);
+  const folder = cat ? cat.folderName : "Android";
+  const slug = (b.title || "topic-name")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const stepLines = b.steps
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => `- ${s}`)
+    .join("\n");
+  const summaryLines = b.summary
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => `- ${s}`)
+    .join("\n");
+
+  const markdown = `# ${b.title || "Untitled Concept"}
+
+> **Category:** \`${folder}\`
+> **Level:** ${b.level}
+> **Estimated Read Time:** ${b.readTime || "4"} min
+
+---
+
+## 💡 The Big Idea (Intuition First)
+
+${b.bigIdea || "Add a simple everyday analogy explaining why this concept exists."}
+
+---
+
+## 🧠 How It Works
+
+${stepLines || "- Explain step 1\n- Explain step 2"}
+
+---
+
+## 🔍 Small Conceptual Example
+
+\`\`\`${b.codeLanguage || "text"}
+${b.code || "// Add a short illustrative snippet"}
+\`\`\`
+
+---
+
+## 📌 Quick Summary
+
+${summaryLines || "- Key takeaway"}
+
+---
+
+*Smartly Creators Program • Mobile Development Knowledge Hub*`;
+
+  return { fileName: `${slug || "topic"}.md`, folder, markdown };
+}
+
 function bookmarkIcon(active) {
   return active
     ? `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="var(--primary)" d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2Z"/></svg>`
@@ -378,12 +667,24 @@ function applyShellPreferences() {
     state.theme === "dark"
       ? `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41ZM4 10.5H1v2h3v-2Zm9-9.95h-2V3.5h2V.55Zm7.45 3.91-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79Zm-3.21 13.7 1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4ZM20 10.5v2h3v-2h-3Zm-8-5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm-1 16.95h2V19.5h-2v2.95Zm-7.45-3.91 1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8Z"/></svg>`
       : `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9.37 5.51A7.35 7.35 0 0 0 9.1 7.5c0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27A7.014 7.014 0 0 1 12 19a7 7 0 0 1-7-7c0-2.93 1.81-5.45 4.37-6.49Z"/></svg>`;
+
+  bottomNav.hidden = state.route.name === "topic";
+  for (const btn of bottomNav.querySelectorAll("[data-tab]")) {
+    if (btn.dataset.tab === state.tab) {
+      btn.setAttribute("aria-current", "page");
+    } else {
+      btn.removeAttribute("aria-current");
+    }
+  }
 }
 
 function getVisibleTopics() {
   const q = state.searchQuery.trim().toLowerCase();
-  return TOPICS.filter((topic) => {
+  const filtered = TOPICS.filter((topic) => {
     if (state.showBookmarksOnly && !state.bookmarks.has(topic.id)) {
+      return false;
+    }
+    if (state.levelFilter !== "All" && topic.level !== state.levelFilter) {
       return false;
     }
     if (!q) return true;
@@ -395,12 +696,21 @@ function getVisibleTopics() {
       (cat && cat.title.toLowerCase().includes(q))
     );
   });
+
+  if (state.sortBy === "time") {
+    return [...filtered].sort((a, b) => a.readTimeMinutes - b.readTimeMinutes);
+  }
+  if (state.sortBy === "alpha") {
+    return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+  }
+  return filtered;
 }
 
 function renderTopicCard(topic, showCategory = true) {
   const cat = findCategory(topic.categoryId);
   const bookmarked = state.bookmarks.has(topic.id);
   const completed = state.completed.has(topic.id);
+  const score = state.quizScores[topic.id];
   return `
     <article class="topic-card">
       <button class="topic-card-main" type="button" data-open-topic="${topic.id}">
@@ -411,11 +721,8 @@ function renderTopicCard(topic, showCategory = true) {
               : ""
           }
           <span>${escapeHtml(topic.level)} • ${topic.readTimeMinutes} min</span>
-          ${
-            completed
-              ? `<span class="read-badge">✓ Read</span>`
-              : ""
-          }
+          ${completed ? `<span class="read-badge">✓ Read</span>` : ""}
+          ${score ? `<span class="quiz-badge">Quiz ${score.correct}/${score.total}</span>` : ""}
         </div>
         <h3>${escapeHtml(topic.title)}</h3>
         <p class="topic-summary">${escapeHtml(topic.summary)}</p>
@@ -433,22 +740,40 @@ function renderTopicCard(topic, showCategory = true) {
   `;
 }
 
-function renderHome() {
+function renderExplore() {
   backBtn.hidden = true;
+  shareBtn.hidden = true;
   titleEl.textContent = "Mobile Dev Hub";
   subtitleEl.hidden = false;
 
   const pct = TOPICS.length ? (state.completed.size / TOPICS.length) * 100 : 0;
+  const featured = getDailyFeaturedTopic();
+  const featuredCat = findCategory(featured.categoryId);
   const visible = getVisibleTopics();
+  const quizzesDone = Object.keys(state.quizScores).length;
 
   mainEl.innerHTML = `
     <section class="hero-card">
-      <p class="hero-quote">“Strong apps start with strong fundamentals.”</p>
+      <div class="hero-top">
+        <p class="hero-quote">“Strong apps start with strong fundamentals.”</p>
+        <span class="streak-pill">🔥 ${state.streak.count} day${state.streak.count === 1 ? "" : "s"}</span>
+      </div>
       <div class="progress-track" aria-label="Reading progress">
         <div class="progress-fill" style="width:${pct}%"></div>
       </div>
-      <p class="hero-stats">${state.completed.size} of ${TOPICS.length} read • ${state.bookmarks.size} saved</p>
+      <p class="hero-stats">${state.completed.size}/${TOPICS.length} read • ${state.bookmarks.size} saved • ${quizzesDone} quizzes done</p>
     </section>
+
+    <button class="featured-card" type="button" data-open-topic="${featured.id}">
+      <div>
+        <p class="featured-label">Daily Featured • ${escapeHtml(featuredCat ? featuredCat.title : "Hub")}</p>
+        <h3>${escapeHtml(featured.title)}</h3>
+        <p>${escapeHtml(featured.summary)}</p>
+      </div>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color:var(--primary);flex-shrink:0">
+        <path fill="currentColor" d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8Z"/>
+      </svg>
+    </button>
 
     <div class="search-box">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -466,6 +791,22 @@ function renderHome() {
           ? `<button id="clear-search" class="icon-btn search-clear" type="button" aria-label="Clear search">✕</button>`
           : ""
       }
+    </div>
+
+    <div class="filter-bar">
+      <div class="chip-group" role="group" aria-label="Filter by level">
+        ${["All", "Beginner", "Intermediate"]
+          .map(
+            (lvl) =>
+              `<button class="filter-chip" type="button" data-level="${lvl}" aria-pressed="${state.levelFilter === lvl}">${lvl === "All" ? "All Levels" : lvl}</button>`
+          )
+          .join("")}
+      </div>
+      <select id="sort-select" class="sort-select" aria-label="Sort topics">
+        <option value="default" ${state.sortBy === "default" ? "selected" : ""}>Default order</option>
+        <option value="time" ${state.sortBy === "time" ? "selected" : ""}>Quickest read</option>
+        <option value="alpha" ${state.sortBy === "alpha" ? "selected" : ""}>A → Z</option>
+      </select>
     </div>
 
     <section>
@@ -502,20 +843,20 @@ function renderHome() {
           ? `<div class="topic-list">${visible.map((t) => renderTopicCard(t, true)).join("")}</div>`
           : `<div class="empty-state">${
               state.showBookmarksOnly
-                ? "No bookmarked topics match your filter."
-                : `No concepts found for “${escapeHtml(state.searchQuery)}”.`
+                ? "No bookmarked topics match your filters."
+                : "No concepts match your current search or level filter."
             }</div>`
       }
     </section>
 
-    <p class="preview-badge">Interactive web preview mirroring the Flutter app in <code>app/</code></p>
+    <p class="preview-badge">Synced companion experience for <code>app/</code> • 7 Markdown guides ready</p>
   `;
 
   const searchInput = document.getElementById("search-input");
   searchInput.addEventListener("input", (event) => {
     const pos = event.target.selectionStart;
     state.searchQuery = event.target.value;
-    renderHome();
+    renderExplore();
     const nextInput = document.getElementById("search-input");
     nextInput.focus();
     nextInput.setSelectionRange(pos, pos);
@@ -525,19 +866,360 @@ function renderHome() {
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       state.searchQuery = "";
-      renderHome();
+      renderExplore();
     });
   }
+
+  document.getElementById("sort-select").addEventListener("change", (event) => {
+    state.sortBy = event.target.value;
+    renderExplore();
+  });
+}
+
+function buildPracticeQuizItems(categoryId) {
+  const pool = [];
+  for (const topic of TOPICS) {
+    if (categoryId !== "all" && topic.categoryId !== categoryId) continue;
+    for (const q of topic.quizQuestions) {
+      pool.push({ topicId: topic.id, topicTitle: topic.title, ...q });
+    }
+  }
+  return pool;
+}
+
+function ensurePracticeQuizItems() {
+  if (!state.practiceQuiz.items.length) {
+    state.practiceQuiz.items = buildPracticeQuizItems(
+      state.practiceQuiz.categoryId
+    );
+  }
+}
+
+function renderQuizTab() {
+  backBtn.hidden = true;
+  shareBtn.hidden = true;
+  titleEl.textContent = "Practice Quiz";
+  subtitleEl.hidden = true;
+
+  ensurePracticeQuizItems();
+  const { items, answers, categoryId } = state.practiceQuiz;
+  const answeredCount = Object.keys(answers).length;
+  const correctCount = items.reduce(
+    (sum, item, idx) => sum + (answers[idx] === item.correctIndex ? 1 : 0),
+    0
+  );
+  const pct = items.length ? (answeredCount / items.length) * 100 : 0;
+
+  mainEl.innerHTML = `
+    <section class="hero-card">
+      <div class="hero-top">
+        <p class="hero-quote">Cross-Topic Self Check</p>
+        <span class="streak-pill">${correctCount}/${items.length} correct</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${pct}%"></div>
+      </div>
+      <p class="hero-stats">${answeredCount} of ${items.length} answered</p>
+    </section>
+
+    <div class="filter-bar">
+      <select id="quiz-cat-select" class="sort-select" aria-label="Filter quiz category" style="flex:1">
+        <option value="all" ${categoryId === "all" ? "selected" : ""}>All Categories (${buildPracticeQuizItems("all").length} questions)</option>
+        ${CATEGORIES.map(
+          (cat) =>
+            `<option value="${cat.id}" ${categoryId === cat.id ? "selected" : ""}>${escapeHtml(cat.title)}</option>`
+        ).join("")}
+      </select>
+      <button id="quiz-reset-btn" class="secondary-btn" type="button">Reset Quiz</button>
+    </div>
+
+    <div class="topic-list">
+      ${items
+        .map((q, qIdx) => {
+          const picked = answers[qIdx];
+          const answered = picked !== undefined;
+          const ok = picked === q.correctIndex;
+          return `
+            <section class="section-card">
+              <p class="featured-label" style="margin-bottom:6px">${escapeHtml(q.topicTitle)}</p>
+              <p class="quiz-prompt">${qIdx + 1}. ${escapeHtml(q.prompt)}</p>
+              <div class="quiz-block">
+                ${q.options
+                  .map((opt, optIdx) => {
+                    const cls =
+                      answered && optIdx === q.correctIndex
+                        ? "correct"
+                        : answered && optIdx === picked
+                          ? "wrong"
+                          : "";
+                    return `<button class="quiz-option ${cls}" type="button" data-practice-answer="${qIdx}:${optIdx}">${escapeHtml(opt)}</button>`;
+                  })
+                  .join("")}
+                ${
+                  answered
+                    ? `<p class="quiz-feedback ${ok ? "ok" : "bad"}">${ok ? "Correct!" : "Not quite."} ${escapeHtml(q.explanation)}</p>`
+                    : ""
+                }
+              </div>
+            </section>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+
+  document
+    .getElementById("quiz-cat-select")
+    .addEventListener("change", (event) => {
+      state.practiceQuiz.categoryId = event.target.value;
+      state.practiceQuiz.items = buildPracticeQuizItems(event.target.value);
+      state.practiceQuiz.answers = {};
+      renderQuizTab();
+    });
+
+  document.getElementById("quiz-reset-btn").addEventListener("click", () => {
+    state.practiceQuiz.answers = {};
+    renderQuizTab();
+    showToast("Quiz answers cleared.");
+  });
+}
+
+function renderContributeTab() {
+  backBtn.hidden = true;
+  shareBtn.hidden = true;
+  titleEl.textContent = "Contribute";
+  subtitleEl.hidden = true;
+
+  const generated = buildFullMarkdownTemplate();
+
+  mainEl.innerHTML = `
+    <section class="section-card">
+      <h2 class="section-card-title">✍️ Markdown Topic Builder</h2>
+      <p style="color:var(--text-muted);margin-top:6px">
+        Draft a concept article following <code>Resources/TOPIC_TEMPLATE.md</code>, then copy or download it straight into the matching repository folder.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <div class="field-group">
+        <label for="b-title">Topic Title</label>
+        <input id="b-title" class="input" type="text" value="${escapeHtml(state.builder.title)}" />
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="b-cat">Category Folder</label>
+          <select id="b-cat" class="select">
+            ${CATEGORIES.map(
+              (c) =>
+                `<option value="${c.id}" ${state.builder.categoryId === c.id ? "selected" : ""}>${escapeHtml(c.folderName)}/</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="b-level">Level</label>
+          <select id="b-level" class="select">
+            <option value="Beginner" ${state.builder.level === "Beginner" ? "selected" : ""}>Beginner</option>
+            <option value="Intermediate" ${state.builder.level === "Intermediate" ? "selected" : ""}>Intermediate</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="b-time">Read Time (min)</label>
+          <input id="b-time" class="input" type="number" min="1" max="30" value="${escapeHtml(state.builder.readTime)}" />
+        </div>
+        <div class="field-group">
+          <label for="b-lang">Code Language</label>
+          <input id="b-lang" class="input" type="text" value="${escapeHtml(state.builder.codeLanguage)}" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="b-idea">The Big Idea (Analogy / Intuition)</label>
+        <textarea id="b-idea" class="textarea">${escapeHtml(state.builder.bigIdea)}</textarea>
+      </div>
+      <div class="field-group">
+        <label for="b-steps">How It Works (one bullet per line)</label>
+        <textarea id="b-steps" class="textarea">${escapeHtml(state.builder.steps)}</textarea>
+      </div>
+      <div class="field-group">
+        <label for="b-code">Small Conceptual Code Snippet</label>
+        <textarea id="b-code" class="textarea">${escapeHtml(state.builder.code)}</textarea>
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <label for="b-summary">Quick Summary (one bullet per line)</label>
+        <textarea id="b-summary" class="textarea">${escapeHtml(state.builder.summary)}</textarea>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-card-head">
+        <h3 class="section-card-title">Live Output: <code>${escapeHtml(generated.folder)}/${escapeHtml(generated.fileName)}</code></h3>
+      </div>
+      <pre id="builder-output" class="code-block"><code>${escapeHtml(generated.markdown)}</code></pre>
+      <div class="btn-row" style="margin-top:12px">
+        <button id="copy-md-btn" class="primary-btn" type="button">Copy Markdown</button>
+        <button id="download-md-btn" class="secondary-btn" type="button">Download .md</button>
+      </div>
+    </section>
+  `;
+
+  const syncBuilder = () => {
+    state.builder.title = document.getElementById("b-title").value;
+    state.builder.categoryId = document.getElementById("b-cat").value;
+    state.builder.level = document.getElementById("b-level").value;
+    state.builder.readTime = document.getElementById("b-time").value;
+    state.builder.codeLanguage = document.getElementById("b-lang").value;
+    state.builder.bigIdea = document.getElementById("b-idea").value;
+    state.builder.steps = document.getElementById("b-steps").value;
+    state.builder.code = document.getElementById("b-code").value;
+    state.builder.summary = document.getElementById("b-summary").value;
+    const next = buildFullMarkdownTemplate();
+    document.getElementById("builder-output").textContent = next.markdown;
+    const heading = mainEl.querySelector("section:last-of-type .section-card-title code");
+    if (heading) heading.textContent = `${next.folder}/${next.fileName}`;
+  };
+
+  for (const id of [
+    "b-title",
+    "b-cat",
+    "b-level",
+    "b-time",
+    "b-lang",
+    "b-idea",
+    "b-steps",
+    "b-code",
+    "b-summary",
+  ]) {
+    document.getElementById(id).addEventListener("input", syncBuilder);
+  }
+
+  document.getElementById("copy-md-btn").addEventListener("click", async () => {
+    const { markdown, fileName } = buildFullMarkdownTemplate();
+    try {
+      await navigator.clipboard.writeText(markdown);
+      showToast(`Copied ${fileName} to clipboard.`);
+    } catch {
+      showToast("Clipboard unavailable in this context.");
+    }
+  });
+
+  document.getElementById("download-md-btn").addEventListener("click", () => {
+    const { markdown, fileName } = buildFullMarkdownTemplate();
+    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast(`Downloaded ${fileName}.`);
+  });
+}
+
+function renderProgressTab() {
+  backBtn.hidden = true;
+  shareBtn.hidden = true;
+  titleEl.textContent = "Your Progress";
+  subtitleEl.hidden = true;
+
+  const totalNotes = Object.values(state.notes).filter((n) => n && n.trim()).length;
+  const totalQuizzes = Object.keys(state.quizScores).length;
+  const pct = TOPICS.length ? Math.round((state.completed.size / TOPICS.length) * 100) : 0;
+
+  mainEl.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-tile">
+        <div class="stat-value">${pct}%</div>
+        <div class="stat-label">${state.completed.size} of ${TOPICS.length} concepts read</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">🔥 ${state.streak.count}</div>
+        <div class="stat-label">Active learning streak</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">${totalQuizzes}/${TOPICS.length}</div>
+        <div class="stat-label">Topic quizzes completed</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">${totalNotes}</div>
+        <div class="stat-label">Personal notes saved</div>
+      </div>
+    </div>
+
+    <section class="section-card">
+      <h2 class="section-card-title" style="margin-bottom:12px">Progress by Category</h2>
+      ${CATEGORIES.map((cat) => {
+        const list = TOPICS.filter((t) => t.categoryId === cat.id);
+        const done = list.filter((t) => state.completed.has(t.id)).length;
+        const barPct = list.length ? (done / list.length) * 100 : 0;
+        return `
+          <div class="cat-progress-row">
+            <div class="cat-progress-head">
+              <span>${escapeHtml(cat.title)}</span>
+              <span>${done}/${list.length}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${barPct}%;background:${cat.accent}"></div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-card-title" style="margin-bottom:10px">Actions</h2>
+      <div class="btn-row">
+        <button id="export-progress-btn" class="primary-btn" type="button">Copy Study Report</button>
+        <button id="reset-progress-btn" class="secondary-btn danger-btn" type="button">Reset Data</button>
+      </div>
+    </section>
+  `;
+
+  document
+    .getElementById("export-progress-btn")
+    .addEventListener("click", async () => {
+      const report = [
+        "# Mobile Dev Hub — Learning Report",
+        "",
+        `- Read: ${state.completed.size}/${TOPICS.length} (${pct}%)`,
+        `- Bookmarks: ${state.bookmarks.size}`,
+        `- Quizzes completed: ${totalQuizzes}/${TOPICS.length}`,
+        `- Notes saved: ${totalNotes}`,
+        `- Streak: ${state.streak.count} day(s)`,
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(report);
+        showToast("Study report copied to clipboard.");
+      } catch {
+        showToast("Clipboard unavailable in this context.");
+      }
+    });
+
+  document
+    .getElementById("reset-progress-btn")
+    .addEventListener("click", () => {
+      state.bookmarks.clear();
+      state.completed.clear();
+      state.notes = {};
+      state.quizScores = {};
+      state.streak = { count: 0, lastDate: null };
+      state.topicQuizSelections = {};
+      state.practiceQuiz.answers = {};
+      saveState();
+      renderProgressTab();
+      showToast("Local learning progress reset.");
+    });
 }
 
 function renderCategory(categoryId) {
   const cat = findCategory(categoryId);
   if (!cat) {
-    state.route = { name: "home" };
+    state.route = { name: "tab", tab: "explore" };
     render();
     return;
   }
   backBtn.hidden = false;
+  shareBtn.hidden = true;
   titleEl.textContent = cat.title;
   subtitleEl.hidden = true;
 
@@ -554,17 +1236,33 @@ function renderCategory(categoryId) {
 }
 
 function renderTopicDetail(topicId) {
-  const topic = findTopic(topicId);
-  if (!topic) {
-    state.route = { name: "home" };
+  const index = TOPICS.findIndex((t) => t.id === topicId);
+  if (index === -1) {
+    state.route = { name: "tab", tab: "explore" };
     render();
     return;
   }
+  const topic = TOPICS[index];
+  const prevTopic = index > 0 ? TOPICS[index - 1] : null;
+  const nextTopic = index < TOPICS.length - 1 ? TOPICS[index + 1] : null;
   const cat = findCategory(topic.categoryId);
   const completed = state.completed.has(topic.id);
   const bookmarked = state.bookmarks.has(topic.id);
+  const savedNote = state.notes[topic.id] || "";
+  const selections = state.topicQuizSelections[topic.id] || {};
+  const savedScore = state.quizScores[topic.id];
 
   backBtn.hidden = false;
+  shareBtn.hidden = false;
+  shareBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(buildMarkdownSummary(topic));
+      showToast("Markdown summary copied to clipboard.");
+    } catch {
+      showToast("Clipboard unavailable in this context.");
+    }
+  };
+
   titleEl.textContent = cat ? cat.title : "Concept";
   subtitleEl.hidden = true;
 
@@ -588,6 +1286,11 @@ function renderTopicDetail(topicId) {
       ${
         cat
           ? `<span class="chip">${escapeHtml(cat.folderName)}/${escapeHtml(topic.fileName)}</span>`
+          : ""
+      }
+      ${
+        savedScore
+          ? `<span class="chip">Quiz: ${savedScore.correct}/${savedScore.total}</span>`
           : ""
       }
     </div>
@@ -643,18 +1346,88 @@ function renderTopicDetail(topicId) {
       </ul>
     </section>
 
+    ${
+      topic.quizQuestions.length
+        ? `
+      <section class="section-card">
+        <h3 class="section-card-title">✅ Quick Knowledge Check</h3>
+        <div class="quiz-block">
+          ${topic.quizQuestions
+            .map((q, qIdx) => {
+              const picked = selections[qIdx];
+              const answered = picked !== undefined;
+              const ok = picked === q.correctIndex;
+              return `
+                <div class="quiz-question">
+                  <p class="quiz-prompt">${qIdx + 1}. ${escapeHtml(q.prompt)}</p>
+                  ${q.options
+                    .map((opt, optIdx) => {
+                      const cls =
+                        answered && optIdx === q.correctIndex
+                          ? "correct"
+                          : answered && optIdx === picked
+                            ? "wrong"
+                            : "";
+                      return `<button class="quiz-option ${cls}" type="button" data-topic-answer="${topic.id}:${qIdx}:${optIdx}">${escapeHtml(opt)}</button>`;
+                    })
+                    .join("")}
+                  ${
+                    answered
+                      ? `<p class="quiz-feedback ${ok ? "ok" : "bad"}">${ok ? "Correct!" : "Not quite."} ${escapeHtml(q.explanation)}</p>`
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </section>
+    `
+        : ""
+    }
+
+    <section class="section-card">
+      <h3 class="section-card-title" style="margin-bottom:8px">📝 Personal Study Notes</h3>
+      <textarea id="note-input" class="textarea" placeholder="Write your own takeaway or analogy...">${escapeHtml(savedNote)}</textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px">
+        <button id="save-note-btn" class="secondary-btn" type="button">Save Note</button>
+      </div>
+    </section>
+
     <button id="complete-btn" class="primary-btn" type="button">
       ${completed ? "✓ Marked as Read" : "Mark as Read"}
     </button>
+
+    <div class="btn-row">
+      <button class="secondary-btn" type="button" ${prevTopic ? `data-open-topic="${prevTopic.id}"` : "disabled"}>
+        ← ${prevTopic ? escapeHtml(prevTopic.title) : "Start"}
+      </button>
+      <button class="secondary-btn" type="button" ${nextTopic ? `data-open-topic="${nextTopic.id}"` : "disabled"}>
+        ${nextTopic ? escapeHtml(nextTopic.title) : "End"} →
+      </button>
+    </div>
   `;
 
-  document.getElementById("copy-code-btn").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(topic.exampleCode);
-      showToast("Code example copied to clipboard.");
-    } catch {
-      showToast("Copy unavailable in this browser context.");
+  document
+    .getElementById("copy-code-btn")
+    .addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(topic.exampleCode);
+        showToast("Code example copied to clipboard.");
+      } catch {
+        showToast("Copy unavailable in this browser context.");
+      }
+    });
+
+  document.getElementById("save-note-btn").addEventListener("click", () => {
+    const val = document.getElementById("note-input").value.trim();
+    if (val) {
+      state.notes[topic.id] = val;
+    } else {
+      delete state.notes[topic.id];
     }
+    saveState();
+    showToast(val ? "Study note saved." : "Study note cleared.");
   });
 
   document.getElementById("complete-btn").addEventListener("click", () => {
@@ -662,6 +1435,7 @@ function renderTopicDetail(topicId) {
       state.completed.delete(topic.id);
     } else {
       state.completed.add(topic.id);
+      recordStudyActivity();
       showToast("Topic marked as read!");
     }
     saveState();
@@ -671,12 +1445,18 @@ function renderTopicDetail(topicId) {
 
 function render() {
   applyShellPreferences();
-  if (state.route.name === "home") {
-    renderHome();
-  } else if (state.route.name === "category") {
+  if (state.route.name === "category") {
     renderCategory(state.route.id);
   } else if (state.route.name === "topic") {
     renderTopicDetail(state.route.id);
+  } else if (state.tab === "quiz") {
+    renderQuizTab();
+  } else if (state.tab === "contribute") {
+    renderContributeTab();
+  } else if (state.tab === "progress") {
+    renderProgressTab();
+  } else {
+    renderExplore();
   }
 }
 
@@ -685,18 +1465,24 @@ mainEl.addEventListener("click", (event) => {
   if (catBtn) {
     state.route = { name: "category", id: catBtn.dataset.openCategory };
     render();
+    mainEl.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
 
   const topicBtn = event.target.closest("[data-open-topic]");
   if (topicBtn) {
+    const prev =
+      state.route.name === "topic" && state.route.prev
+        ? state.route.prev
+        : state.route;
     state.route = {
       name: "topic",
       id: topicBtn.dataset.openTopic,
-      prev: state.route,
+      prev,
     };
     render();
+    mainEl.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
@@ -720,14 +1506,75 @@ mainEl.addEventListener("click", (event) => {
   if (filterBtn) {
     state.showBookmarksOnly = filterBtn.dataset.filter === "saved";
     render();
+    return;
   }
+
+  const levelBtn = event.target.closest("[data-level]");
+  if (levelBtn) {
+    state.levelFilter = levelBtn.dataset.level;
+    render();
+    return;
+  }
+
+  const topicAnsBtn = event.target.closest("[data-topic-answer]");
+  if (topicAnsBtn) {
+    const [topicId, qIdxStr, optIdxStr] =
+      topicAnsBtn.dataset.topicAnswer.split(":");
+    const qIdx = Number(qIdxStr);
+    const optIdx = Number(optIdxStr);
+    if (!state.topicQuizSelections[topicId]) {
+      state.topicQuizSelections[topicId] = {};
+    }
+    state.topicQuizSelections[topicId][qIdx] = optIdx;
+    const topic = findTopic(topicId);
+    if (
+      topic &&
+      Object.keys(state.topicQuizSelections[topicId]).length ===
+        topic.quizQuestions.length
+    ) {
+      let correct = 0;
+      topic.quizQuestions.forEach((q, idx) => {
+        if (state.topicQuizSelections[topicId][idx] === q.correctIndex) {
+          correct += 1;
+        }
+      });
+      state.quizScores[topicId] = {
+        correct,
+        total: topic.quizQuestions.length,
+      };
+      recordStudyActivity();
+      saveState();
+    }
+    renderTopicDetail(topicId);
+    return;
+  }
+
+  const practiceAnsBtn = event.target.closest("[data-practice-answer]");
+  if (practiceAnsBtn) {
+    const [qIdxStr, optIdxStr] =
+      practiceAnsBtn.dataset.practiceAnswer.split(":");
+    state.practiceQuiz.answers[Number(qIdxStr)] = Number(optIdxStr);
+    recordStudyActivity();
+    saveState();
+    renderQuizTab();
+  }
+});
+
+bottomNav.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-tab]");
+  if (!btn) return;
+  state.tab = btn.dataset.tab;
+  state.route = { name: "tab", tab: state.tab };
+  render();
+  mainEl.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 backBtn.addEventListener("click", () => {
   if (state.route.name === "topic" && state.route.prev) {
     state.route = state.route.prev;
   } else {
-    state.route = { name: "home" };
+    state.route = { name: "tab", tab: state.tab };
   }
   render();
 });
