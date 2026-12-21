@@ -39,6 +39,8 @@ This repository is a Mobile Development knowledge hub for the Smartly Creators P
 ```text
 Mobile-Development/
 ├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── workflows/ci.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── Android/
 ├── iOS/
@@ -53,7 +55,10 @@ Mobile-Development/
 │   ├── test/
 │   ├── pubspec.yaml
 │   └── README.md
+├── preview/                 # Zero-dependency live web preview mirroring app/
 ├── CONTRIBUTING.md
+├── LICENSE
+├── ROADMAP.md
 └── README.md
 ```
 
@@ -67,6 +72,9 @@ Mobile-Development/
 | [`Deployment/`](./Deployment/) | Build pipelines, app signing, store guidelines, performance & monitoring |
 | [`Resources/`](./Resources/) | Topic template, glossaries, cheat sheets, and curated learning guides |
 | [`app/`](./app/) | Companion Flutter Material 3 learning hub app (browse, search, bookmark, track reading progress) |
+| [`preview/`](./preview/) | Zero-dependency interactive web preview (`node preview/serve.js`) mirroring `app/` |
+
+See [`ROADMAP.md`](./ROADMAP.md) for upcoming features and topic guides. Licensed under the [MIT License](./LICENSE).
 
 ---
 
