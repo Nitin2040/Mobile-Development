@@ -1,0 +1,678 @@
+[
+  {
+    "day": 16,
+    "id": "ios-optionals-in-swift",
+    "categoryId": "ios",
+    "folderName": "iOS",
+    "fileName": "optionals-in-swift.md",
+    "title": "Optionals in Swift",
+    "summary": "Handling missing values safely at compile time without null-pointer crashes.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "What an Optional box represents in Swift.",
+      "Safe unwrapping with if let, guard let, and nil-coalescing (??).",
+      "Why force-unwrapping (!) causes unexpected crashes."
+    ],
+    "bigIdea": "An Optional is a sealed gift box that either contains a value or is completely empty (nil). Swift makes you check inside the box before using what's there.",
+    "howItWorks": [
+      "String cannot be nil; String? explicitly permits nil.",
+      "if let and guard let unwrap safely only when a value exists.",
+      "?? provides a sensible fallback default value."
+    ],
+    "exampleLanguage": "swift",
+    "exampleCode": "func greet(_ name: String?) {\n    let safeName = name ?? \"Learner\"\n    print(\"Hello, \\(safeName)!\")\n}",
+    "commonMistakes": [
+      "Using force-unwrap (!) on network or user input values that can legitimately be nil."
+    ],
+    "quickSummary": [
+      "Prefer if let, guard let, and ?? over force-unwrapping.",
+      "Let Swift's type system eliminate whole classes of runtime crashes."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which operator provides a default value when an Optional is nil?",
+        "options": ["?? (nil-coalescing)", "! (force unwrap)", "&& (logical AND)"],
+        "correctIndex": 0,
+        "explanation": "name ?? \"Learner\" safely unwraps name or falls back to \"Learner\" if nil."
+      },
+      {
+        "prompt": "What happens if you force-unwrap (!) an Optional that holds nil?",
+        "options": ["The app crashes at runtime", "It returns an empty string", "It skips the function silently"],
+        "correctIndex": 0,
+        "explanation": "Force-unwrapping nil triggers a fatal runtime error in Swift."
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "id": "flutter-hot-reload-vs-restart",
+    "categoryId": "cross-platform",
+    "folderName": "Cross-Platform",
+    "fileName": "hot-reload-vs-hot-restart.md",
+    "title": "Hot Reload vs. Hot Restart",
+    "summary": "What happens to your app state during fast Flutter development cycles.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "How Hot Reload injects updated code while keeping live state.",
+      "When you need Hot Restart or a full rebuild.",
+      "Why native plugin changes require a cold restart."
+    ],
+    "bigIdea": "Hot Reload swaps the paint color on a running car without stopping the engine. Hot Restart turns the key off and back on, resetting the trip meter to zero.",
+    "howItWorks": [
+      "Hot Reload sends updated Dart libraries to the running VM and rebuilds the widget tree.",
+      "Hot Restart discards current in-memory state and runs main() again.",
+      "Native Kotlin/Swift or pubspec asset edits require a full rebuild."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "UI tweaks / colors / text     -> Hot Reload (keeps state)\ninitState() / global defaults -> Hot Restart (resets state)\nNative plugin / SDK changes   -> Full Rebuild",
+    "commonMistakes": [
+      "Wondering why edited initState() logic did not run after only hitting Hot Reload."
+    ],
+    "quickSummary": [
+      "Use Hot Reload for rapid UI iteration; Hot Restart when state initialization changes.",
+      "Rebuild completely after modifying native plugins or dependencies."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which development action preserves your current in-memory app state?",
+        "options": ["Hot Reload", "Hot Restart", "Uninstalling the app"],
+        "correctIndex": 0,
+        "explanation": "Hot Reload patches updated code into the running VM and preserves existing State objects."
+      },
+      {
+        "prompt": "When should you perform a full rebuild instead of Hot Reload?",
+        "options": ["After adding a native Android/iOS plugin", "After changing a Text color", "After adjusting Card padding"],
+        "correctIndex": 0,
+        "explanation": "Native Kotlin/Swift dependencies are compiled outside the Dart VM and need a full build."
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "id": "ui-navigation-patterns",
+    "categoryId": "ui-ux",
+    "folderName": "UI-UX",
+    "fileName": "mobile-navigation-patterns.md",
+    "title": "Mobile Navigation Patterns",
+    "summary": "When to use tab bars, navigation stacks, drawers, and modal sheets.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The right navigation pattern for peer sections vs. deep details.",
+      "Why bottom tab bars typically cap at 3 to 5 items.",
+      "How modal sheets signal focused, temporary tasks."
+    ],
+    "bigIdea": "Good navigation feels like clear airport signs: primary terminals sit right in front of you (bottom tabs), hallways lead deeper into gates (stack push), and quick kiosks pop up temporarily (modals).",
+    "howItWorks": [
+      "Bottom Navigation Bar: 3–5 top-level peer destinations switched frequently.",
+      "Stack (Push/Pop): Drill-down flows such as Category -> Topic Detail.",
+      "Modal Sheet / Dialog: Focused, short tasks like editing a filter or confirming a reset."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "3-5 peer sections  -> Bottom Nav Bar\nDrill-down detail  -> Stack (Back button)\nQuick focused task -> Modal Sheet / Dialog",
+    "commonMistakes": [
+      "Putting 8 tiny icons inside a bottom navigation bar.",
+      "Hiding primary core screens inside a hamburger drawer where users miss them."
+    ],
+    "quickSummary": [
+      "Keep top-level destinations visible with 3–5 concise bottom tabs.",
+      "Use stack pushes for hierarchy and modals for focused temporary tasks."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "How many destinations usually fit best in a mobile bottom navigation bar?",
+        "options": ["1 only", "3 to 5", "10 to 12"],
+        "correctIndex": 1,
+        "explanation": "3 to 5 concise destinations keep targets spacious, scannable, and easy to reach."
+      },
+      {
+        "prompt": "Which pattern suits drilling from a list into a single item's detail screen?",
+        "options": ["Stack navigation with a Back button", "Replacing the whole app theme", "Opening a new browser window"],
+        "correctIndex": 0,
+        "explanation": "Push/pop stack navigation preserves hierarchy and gives users a predictable way back."
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "id": "arch-state-management",
+    "categoryId": "app-architecture",
+    "folderName": "App-Architecture",
+    "fileName": "state-management-basics.md",
+    "title": "State Management Basics",
+    "summary": "Distinguishing ephemeral local UI state from shared app-wide state.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The difference between ephemeral and app-wide state.",
+      "How unidirectional data flow prevents conflicting copies of data.",
+      "How to pick the simplest state approach that works."
+    ],
+    "bigIdea": "A single button's ripple or expanded accordion is a sticky note on your desk (ephemeral state). Your signed-in user profile or bookmark list is the shared team whiteboard (app state).",
+    "howItWorks": [
+      "Ephemeral state lives cleanly inside one widget (e.g., scroll position, current tab index).",
+      "App state lives above multiple screens (e.g., bookmarks, theme, completed topics).",
+      "Events flow up to change state; updated state flows down to rebuild UI."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "User Event -> Controller/ViewModel updates single source of truth\nUI Layer   <- Rebuilds deterministically from the new state",
+    "commonMistakes": [
+      "Duplicating the same bookmark list inside 3 different screens and forgetting to sync one."
+    ],
+    "quickSummary": [
+      "Keep state as local as possible, lifting it only when multiple screens share it.",
+      "Maintain a single source of truth for every piece of app data."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which example best represents ephemeral (local) UI state?",
+        "options": ["Whether a single FAQ row is expanded", "Logged-in user session", "Global bookmark list"],
+        "correctIndex": 0,
+        "explanation": "Local widget state that no other screen needs is best kept right inside that widget."
+      },
+      {
+        "prompt": "Why is unidirectional data flow easier to debug?",
+        "options": ["State changes happen in one predictable direction from a single source of truth", "It removes all UI rendering", "It forbids unit tests"],
+        "correctIndex": 0,
+        "explanation": "Predictable event-up/state-down flow eliminates out-of-sync duplicate state."
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "id": "deploy-frame-rate-and-jank",
+    "categoryId": "deployment",
+    "folderName": "Deployment",
+    "fileName": "frame-rate-and-jank.md",
+    "title": "Frame Rate & Jank",
+    "summary": "Why smooth mobile apps target 16.6 ms (60 FPS) or 8.3 ms (120 FPS) per frame.",
+    "level": "Intermediate",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "What a frame budget is and how missed frames create visible stutter.",
+      "Common causes of mobile jank (image decoding, heavy builds, shadows).",
+      "Why you must always profile in release/profile mode, never debug."
+    ],
+    "bigIdea": "A flipbook looks smooth when pages turn at steady rhythm. If one page sticks for twice as long while you hesitate, the eye immediately notices the stutter — that hesitation is jank.",
+    "howItWorks": [
+      "At 60 FPS, the CPU + GPU have ~16.6 ms to build, lay out, and draw each frame.",
+      "At 120 FPS high-refresh displays, that budget shrinks to ~8.3 ms.",
+      "Missing the deadline repeats the previous frame, creating choppy scrolling."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "60 FPS  = 1000 / 60  ≈ 16.6 ms per frame\n120 FPS = 1000 / 120 ≈  8.3 ms per frame",
+    "commonMistakes": [
+      "Judging animation smoothness while running an unoptimized debug build."
+    ],
+    "quickSummary": [
+      "Keep work per frame comfortably below 16.6 ms (or 8.3 ms for 120 Hz).",
+      "Always benchmark and profile in profile/release builds."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What is the per-frame budget on a 120 Hz mobile display?",
+        "options": ["About 8.3 ms", "About 16.6 ms", "About 50 ms"],
+        "correctIndex": 0,
+        "explanation": "1000 ms / 120 frames ≈ 8.3 ms per frame."
+      },
+      {
+        "prompt": "Why should you profile UI performance in profile/release mode?",
+        "options": ["Debug builds disable optimizations and add overhead that skews timings", "Release builds skip all animations", "Profile mode only works offline"],
+        "correctIndex": 0,
+        "explanation": "Debug assertions and JIT compilation make apps artificially slower than real installs."
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "id": "android-permissions-model",
+    "categoryId": "android",
+    "folderName": "Android",
+    "fileName": "android-permissions-model.md",
+    "title": "Android Permissions Model",
+    "summary": "Install-time vs. runtime permissions, privacy rationale, and graceful fallbacks.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "Difference between normal and dangerous runtime permissions.",
+      "Why asking in context raises user trust.",
+      "How apps should degrade gracefully when permission is denied."
+    ],
+    "bigIdea": "Asking for every permission on launch is like a stranger asking for your house keys before saying hello. Ask only at the moment a feature genuinely needs it.",
+    "howItWorks": [
+      "Normal permissions (like Internet) are granted automatically at install time.",
+      "Runtime permissions (Camera, Location, Microphone) require an explicit prompt while using the app.",
+      "Users can revoke any permission later in System Settings."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "User taps 'Scan QR' -> Explain why camera is needed -> Request CAMERA\nIf denied -> Keep manual code entry working gracefully",
+    "commonMistakes": [
+      "Crashing or locking the entire app when an optional permission is denied."
+    ],
+    "quickSummary": [
+      "Request runtime permissions just-in-time with clear context.",
+      "Always handle denial and revocation gracefully."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "When is the best moment to request camera permission?",
+        "options": ["When the user taps a feature that uses the camera", "During the very first splash screen", "After the user closes the app"],
+        "correctIndex": 0,
+        "explanation": "Contextual requests explain value immediately and improve user trust."
+      },
+      {
+        "prompt": "How should an app behave if a user denies an optional permission?",
+        "options": ["Degrade gracefully and keep other features working", "Crash immediately", "Loop the permission dialog forever"],
+        "correctIndex": 0,
+        "explanation": "Users control privacy; apps must handle denied or revoked permissions safely."
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "id": "ios-delegation-and-protocols",
+    "categoryId": "ios",
+    "folderName": "iOS",
+    "fileName": "delegation-and-protocols.md",
+    "title": "Delegation & Protocols",
+    "summary": "How iOS components communicate cleanly without tight coupling.",
+    "level": "Intermediate",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "What a Swift protocol contract defines.",
+      "How the delegate pattern notifies a parent object about events.",
+      "Why delegate properties must be declared weak."
+    ],
+    "bigIdea": "A protocol is a job description ('must know how to handle item selection'). Delegation lets a reusable list hand off the actual action to whichever screen hired it.",
+    "howItWorks": [
+      "Define a protocol constrained to AnyObject so delegates can be weak.",
+      "Expose weak var delegate: MyDelegate? on the reusable child object.",
+      "Parent conforms to the protocol and receives callbacks cleanly."
+    ],
+    "exampleLanguage": "swift",
+    "exampleCode": "protocol TopicPickerDelegate: AnyObject {\n    func didSelectTopic(id: String)\n}\n\nclass TopicPicker {\n    weak var delegate: TopicPickerDelegate?\n}",
+    "commonMistakes": [
+      "Forgetting weak on delegate properties, creating a retain cycle with ARC."
+    ],
+    "quickSummary": [
+      "Protocols decouple reusable views from specific parent controllers.",
+      "Always mark delegate references weak to avoid memory leaks."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Why should delegate properties in Swift usually be marked weak?",
+        "options": ["To prevent retain cycles between parent and child objects", "To make methods run faster", "To hide them from the compiler"],
+        "correctIndex": 0,
+        "explanation": "If both parent and child hold strong references to each other, ARC can never free either."
+      },
+      {
+        "prompt": "What does conforming a protocol to AnyObject enable?",
+        "options": ["Class-only conformance so a delegate can be weak", "Automatic SQLite saving", "Running on Android"],
+        "correctIndex": 0,
+        "explanation": "Only reference types (classes) support weak references under Swift ARC."
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "id": "cp-platform-channels",
+    "categoryId": "cross-platform",
+    "folderName": "Cross-Platform",
+    "fileName": "platform-channels-explained.md",
+    "title": "Platform Channels Explained",
+    "summary": "Accessing native Android/iOS hardware APIs from shared Flutter code.",
+    "level": "Intermediate",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "Why shared Dart code sometimes needs native Kotlin or Swift APIs.",
+      "How MethodChannel sends asynchronous messages across the boundary.",
+      "How EventChannel streams continuous sensor or battery updates."
+    ],
+    "bigIdea": "A platform channel is a bilingual receptionist desk: your Dart code submits a request in a common form, the Android/iOS host executes it natively, and sends back the answer.",
+    "howItWorks": [
+      "Dart invokes a named method over a MethodChannel with matching channel ID.",
+      "Native Kotlin (Android) or Swift (iOS) handles the call and returns a result.",
+      "Calls are asynchronous so the Flutter UI stays responsive."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "const channel = MethodChannel('hub/device');\nfinal battery = await channel.invokeMethod<int>('getBatteryLevel');",
+    "commonMistakes": [
+      "Mismatching the channel name string between Dart and native code."
+    ],
+    "quickSummary": [
+      "Use existing well-maintained plugins before writing custom platform channels.",
+      "Keep channel names and payload types strictly matched on both sides."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which Flutter channel is suited for one-shot request/response calls like reading battery level?",
+        "options": ["MethodChannel", "ThemeChannel", "FontChannel"],
+        "correctIndex": 0,
+        "explanation": "MethodChannel handles named asynchronous method calls returning a single result."
+      },
+      {
+        "prompt": "Which channel handles continuous native event streams like accelerometer updates?",
+        "options": ["EventChannel", "StaticChannel", "BuildChannel"],
+        "correctIndex": 0,
+        "explanation": "EventChannel pushes ongoing streams of values from native code into Dart."
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "id": "ui-loading-empty-error",
+    "categoryId": "ui-ux",
+    "folderName": "UI-UX",
+    "fileName": "loading-empty-error-states.md",
+    "title": "Loading, Empty & Error States",
+    "summary": "Designing graceful feedback beyond the 'happy path' data screen.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "The four states every data-driven screen must design.",
+      "How helpful empty states guide users to their next action.",
+      "Writing friendly, actionable error messages."
+    ],
+    "bigIdea": "A great mobile screen behaves like a polite host even when the kitchen is busy (Loading), the shelf is empty (Empty), or an ingredient ran out (Error).",
+    "howItWorks": [
+      "Loading: Show calm skeleton placeholders or spinners so users know work is happening.",
+      "Empty: Explain why nothing appears and offer a clear button to fix or reset filters.",
+      "Error: State what failed in plain language plus a working Retry action."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "4 Screen States:\n1. Loading (progress/skeleton)\n2. Content (happy path)\n3. Empty   (helpful next action)\n4. Error   (plain message + Retry)",
+    "commonMistakes": [
+      "Displaying raw technical exceptions like 'NullPointerException at line 42' to users."
+    ],
+    "quickSummary": [
+      "Design Loading, Empty, and Error states alongside your main content layout.",
+      "Always pair errors with a clear recovery action such as Retry."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What should an Error state almost always include alongside a friendly message?",
+        "options": ["A clear recovery action like Retry", "Raw stack traces", "No buttons at all"],
+        "correctIndex": 0,
+        "explanation": "A Retry or Go Back button lets users recover smoothly without restarting the app."
+      },
+      {
+        "prompt": "What makes a good Empty state on a search screen?",
+        "options": ["Explaining no results matched and offering a Clear Filter button", "Showing a blank white screen", "Displaying a fake crash"],
+        "correctIndex": 0,
+        "explanation": "Helpful empty states reduce confusion and guide users straight to the next step."
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "id": "arch-dependency-injection",
+    "categoryId": "app-architecture",
+    "folderName": "App-Architecture",
+    "fileName": "dependency-injection-explained.md",
+    "title": "Dependency Injection Explained",
+    "summary": "Passing collaborators into classes to keep mobile code modular and testable.",
+    "level": "Intermediate",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "What 'injecting a dependency' means in plain English.",
+      "Why constructor injection beats hidden global singletons.",
+      "How DI makes unit tests effortless with fakes and mocks."
+    ],
+    "bigIdea": "A coffee maker shouldn't manufacture its own electricity — you plug it into a wall socket (inject power). In tests you can plug it into a battery pack without changing the machine.",
+    "howItWorks": [
+      "Instead of calling ApiClient() internally, accept it as a constructor parameter.",
+      "Production passes the real HTTP client; unit tests pass a fast fake client.",
+      "Start with plain constructor injection before reaching for complex DI frameworks."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "class HomeViewModel {\n  HomeViewModel({required this.repository}); // Injected!\n  final KnowledgeRepository repository;\n}",
+    "commonMistakes": [
+      "Hardcoding singleton lookups inside every method, making isolated testing painful."
+    ],
+    "quickSummary": [
+      "Pass dependencies through constructors so classes stay honest and testable.",
+      "Simple constructor injection covers most apps cleanly."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What is the biggest everyday benefit of constructor dependency injection?",
+        "options": ["Easy swapping of real services for fakes during unit tests", "Slower startup", "Longer class files"],
+        "correctIndex": 0,
+        "explanation": "Injected dependencies let tests verify logic quickly without live servers or databases."
+      },
+      {
+        "prompt": "Which approach is recommended first for small-to-medium apps?",
+        "options": ["Plain constructor injection", "Heavy reflection containers everywhere", "Global mutable variables"],
+        "correctIndex": 0,
+        "explanation": "Constructor parameters are explicit, compile-safe, and need zero extra boilerplate."
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "id": "deploy-mobile-ci-cd",
+    "categoryId": "deployment",
+    "folderName": "Deployment",
+    "fileName": "mobile-ci-cd-concepts.md",
+    "title": "Mobile CI/CD Concepts",
+    "summary": "Automating static checks, unit tests, beta builds, and store releases.",
+    "level": "Intermediate",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The difference between Continuous Integration and Continuous Delivery.",
+      "What a healthy mobile CI pipeline verifies on every Pull Request.",
+      "How automated beta tracks save hours of manual packaging."
+    ],
+    "bigIdea": "CI/CD is an automated quality-control conveyor belt: every time someone adds a change, robots check spelling, test the brakes, and pack a clean demo build automatically.",
+    "howItWorks": [
+      "CI runs on every push/PR: format check, lint/analyze, unit and widget tests.",
+      "CD builds signed artifacts and uploads them to internal beta tracks (Play Internal / TestFlight).",
+      "GitHub Actions workflows keep checks consistent across every contributor's machine."
+    ],
+    "exampleLanguage": "yaml",
+    "exampleCode": "on: [pull_request]\njobs:\n  verify:\n    runs-on: ubuntu-latest\n    steps:\n      - run: flutter analyze\n      - run: flutter test",
+    "commonMistakes": [
+      "Skipping automated checks on small PRs until broken builds block everyone."
+    ],
+    "quickSummary": [
+      "Run analyze + tests automatically on every Pull Request.",
+      "Automate release packaging to reduce human sign/upload mistakes."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which step belongs in Continuous Integration (CI) on every Pull Request?",
+        "options": ["Linting, analyzing, and running automated tests", "Deleting main branch", "Uploading untested debug APKs to 100% of users"],
+        "correctIndex": 0,
+        "explanation": "CI catches regressions early before code merges into main."
+      },
+      {
+        "prompt": "Why does CI beat running checks only on one developer's laptop?",
+        "options": ["It runs in a clean, repeatable environment for every contributor", "It requires zero code", "It works without Git"],
+        "correctIndex": 0,
+        "explanation": "Clean cloud runners eliminate 'it works on my machine' surprises."
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "id": "android-xml-vs-compose",
+    "categoryId": "android",
+    "folderName": "Android",
+    "fileName": "xml-layouts-vs-jetpack-compose.md",
+    "title": "XML Layouts vs. Jetpack Compose",
+    "summary": "Comparing classic Android view hierarchies with declarative Kotlin UI.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "How classic XML + findViewById/ViewBinding updates screens.",
+      "How Jetpack Compose builds UI directly in Kotlin functions.",
+      "Why recomposition reduces manual UI sync bugs."
+    ],
+    "bigIdea": "With XML you build a static bulletin board and manually pin/unpin notes later. With Jetpack Compose you describe the board once from data, and Android automatically updates any line that changed.",
+    "howItWorks": [
+      "XML separates layout markup from Kotlin logic, connected via ViewBinding.",
+      "Compose uses @Composable functions written purely in Kotlin.",
+      "When state updates, Compose recomposes only the affected UI nodes."
+    ],
+    "exampleLanguage": "kotlin",
+    "exampleCode": "@Composable\nfun Greeting(name: String) {\n    Text(text = \"Hello, $name!\")\n}",
+    "commonMistakes": [
+      "Performing side effects directly inside a @Composable body without LaunchedEffect."
+    ],
+    "quickSummary": [
+      "Jetpack Compose is Android's modern declarative UI toolkit.",
+      "Understanding XML still helps when maintaining older Android projects."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which language do you write Jetpack Compose UI definitions in?",
+        "options": ["Kotlin", "XML only", "CSS"],
+        "correctIndex": 0,
+        "explanation": "Compose lets you build reactive UI directly in type-safe Kotlin functions."
+      },
+      {
+        "prompt": "What is the process called when Compose updates parts of the UI after state changes?",
+        "options": ["Recomposition", "Defragmentation", "Sideloading"],
+        "correctIndex": 0,
+        "explanation": "Recomposition re-executes only the @Composable functions whose inputs changed."
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "id": "cp-native-vs-cross-platform",
+    "categoryId": "cross-platform",
+    "folderName": "Cross-Platform",
+    "fileName": "native-vs-cross-platform.md",
+    "title": "Native vs. Cross-Platform",
+    "summary": "Practical trade-offs in speed, UX fidelity, team size, and platform access.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "Strengths of native Android (Kotlin) and iOS (Swift) apps.",
+      "Strengths of cross-platform tools (Flutter, React Native).",
+      "How real teams choose pragmatically based on constraints."
+    ],
+    "bigIdea": "Hiring two separate craft workshops (native) gives maximum custom fit per room. One shared studio (cross-platform) delivers cohesive quality across both platforms much faster with a smaller team.",
+    "howItWorks": [
+      "Native gives day-one access to new OS APIs and exact platform conventions.",
+      "Cross-platform shares most UI/business logic from one codebase and one team.",
+      "Many apps mix both: shared core logic plus small native bridges where needed."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Small team + fast launch -> Cross-platform often wins\nDeep OS / AR / heavy GPU -> Native often wins",
+    "commonMistakes": [
+      "Treating native vs. cross-platform as a dogma instead of matching product needs."
+    ],
+    "quickSummary": [
+      "Neither approach is universally best — weigh team skills, UX needs, and timeline.",
+      "Strong fundamentals (lifecycles, state, UX) transfer across both."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "When does cross-platform development usually offer the biggest advantage?",
+        "options": ["Small teams shipping cohesive apps to Android & iOS from one codebase", "Writing low-level OS kernel drivers", "Supporting only one legacy platform forever"],
+        "correctIndex": 0,
+        "explanation": "Sharing logic and UI speeds up iteration and keeps behavior consistent across platforms."
+      },
+      {
+        "prompt": "Which benefit does native Kotlin/Swift development typically give immediately?",
+        "options": ["Day-one access to brand-new OS APIs and platform tooling", "Automatic support for every other OS", "No testing required"],
+        "correctIndex": 0,
+        "explanation": "Platform SDKs receive official APIs and tooling support first."
+      }
+    ]
+  },
+  {
+    "day": 29,
+    "id": "arch-rest-vs-graphql",
+    "categoryId": "app-architecture",
+    "folderName": "App-Architecture",
+    "fileName": "rest-vs-graphql-for-mobile.md",
+    "title": "REST vs. GraphQL for Mobile",
+    "summary": "Comparing endpoint caching, over-fetching, and cellular bandwidth trade-offs.",
+    "level": "Intermediate",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "How REST maps resources to URLs and HTTP verbs.",
+      "How GraphQL lets mobile clients request only exact fields.",
+      "Caching and complexity trade-offs on slower mobile networks."
+    ],
+    "bigIdea": "REST is ordering fixed combo meals from a menu (simple and easy to cache). GraphQL is building a custom bowl with only the exact toppings your mobile screen actually renders.",
+    "howItWorks": [
+      "REST uses GET/POST/PUT/DELETE across resource URLs with standard HTTP caching.",
+      "GraphQL sends a typed query to one endpoint asking for exact nested fields.",
+      "Smaller mobile payloads reduce battery and cellular data consumption."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "REST:    GET /topics/1 -> returns full JSON object\nGraphQL: { topic(id: 1) { title level } } -> returns exact fields",
+    "commonMistakes": [
+      "Choosing GraphQL for a tiny 2-endpoint API that plain REST handles more simply."
+    ],
+    "quickSummary": [
+      "REST shines for simplicity and built-in HTTP caching.",
+      "GraphQL shines when diverse screens need tightly tailored nested data."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What problem does GraphQL most directly solve for bandwidth-constrained mobile screens?",
+        "options": ["Over-fetching unused fields from fixed REST responses", "Screen rotation bugs", "App Store code signing"],
+        "correctIndex": 0,
+        "explanation": "Clients request only the fields they render, avoiding wasted cellular payload bytes."
+      },
+      {
+        "prompt": "Which strength does classic REST still hold naturally?",
+        "options": ["Simple URL resource semantics and built-in HTTP caching", "Zero need for schemas", "Eliminating internet latency"],
+        "correctIndex": 0,
+        "explanation": "REST integrates directly with standard HTTP status codes, CDNs, and browser/proxy caches."
+      }
+    ]
+  },
+  {
+    "day": 30,
+    "id": "res-official-docs-index",
+    "categoryId": "resources",
+    "folderName": "Resources",
+    "fileName": "official-docs-index.md",
+    "title": "Official Mobile Docs Index",
+    "summary": "Curated bookmark list of authoritative Android, Apple, Flutter, and React Native docs.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "Where to verify up-to-date API behavior straight from platform authors.",
+      "Why official docs beat outdated random blog posts."
+    ],
+    "bigIdea": "When mobile frameworks evolve every year, official documentation is your compass — always verify fundamentals at the source after reading a summary.",
+    "howItWorks": [
+      "Android Developers: developer.android.com — lifecycles, Compose, architecture, Play publishing.",
+      "Apple Developer: developer.apple.com — Swift, SwiftUI, Human Interface Guidelines, App Store.",
+      "Flutter Docs: docs.flutter.dev — widgets, architecture guide, performance profiling.",
+      "React Native Docs: reactnative.dev — core components, JSI, Fabric, New Architecture."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Android:      https://developer.android.com\nApple iOS:    https://developer.apple.com\nFlutter:      https://docs.flutter.dev\nReact Native: https://reactnative.dev",
+    "commonMistakes": [
+      "Copy-pasting deprecated patterns from 5-year-old tutorials without checking official docs."
+    ],
+    "quickSummary": [
+      "Bookmark official docs for every platform you study.",
+      "Pair conceptual guides in this hub with live platform documentation."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Why should you double-check older tutorials against official platform docs?",
+        "options": ["Mobile APIs evolve rapidly and older tutorials may recommend deprecated patterns", "Official docs never mention code", "Older blogs are always faster"],
+        "correctIndex": 0,
+        "explanation": "Official docs reflect current security rules, lifecycles, and recommended architectures."
+      },
+      {
+        "prompt": "Where are Apple's official UI design rules documented?",
+        "options": ["Human Interface Guidelines (developer.apple.com)", "Google Play Console", "CSS Tricks"],
+        "correctIndex": 0,
+        "explanation": "Apple publishes platform design standards in the Human Interface Guidelines."
+      }
+    ]
+  }
+]

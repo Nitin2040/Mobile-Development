@@ -1,0 +1,684 @@
+[
+  {
+    "day": 1,
+    "id": "android-main-thread-and-anr",
+    "categoryId": "android",
+    "folderName": "Android",
+    "fileName": "main-thread-and-anr.md",
+    "title": "Main Thread & ANR",
+    "summary": "Why blocking the UI thread freezes Android apps and triggers ANR dialogs.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "What the Android Main (UI) thread is responsible for.",
+      "Why blocking it triggers an Application Not Responding (ANR) dialog.",
+      "How to keep heavy work off the UI thread."
+    ],
+    "bigIdea": "Think of the Main Thread like a single cashier at a busy store. If one customer takes five minutes counting coins, every other shopper freezes in line behind them.",
+    "howItWorks": [
+      "Android draws UI frames and dispatches touch events on a single Main Thread.",
+      "If input events go unhandled for about 5 seconds, the OS displays an ANR dialog.",
+      "Move network calls, disk reads, and heavy parsing to background threads or coroutines."
+    ],
+    "exampleLanguage": "kotlin",
+    "exampleCode": "lifecycleScope.launch(Dispatchers.IO) {\n    val profile = repository.loadProfile()\n    withContext(Dispatchers.Main) {\n        renderProfile(profile)\n    }\n}",
+    "commonMistakes": [
+      "Calling Thread.sleep() or synchronous HTTP requests directly on click handlers.",
+      "Updating UI views directly from a background thread without switching back to Main."
+    ],
+    "quickSummary": [
+      "Keep Main Thread work fast enough to fit within 16.6 ms per frame (60 FPS).",
+      "Offload I/O and CPU-heavy work to background dispatchers."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Roughly how long must the Main Thread stay blocked before Android may trigger an ANR?",
+        "options": ["About 16 ms", "About 5 seconds", "About 60 seconds"],
+        "correctIndex": 1,
+        "explanation": "If input events cannot be processed for roughly 5 seconds, Android shows the ANR dialog."
+      },
+      {
+        "prompt": "Which work belongs on a background dispatcher rather than the Main Thread?",
+        "options": ["Setting a TextView label", "Database queries and network calls", "Handling a button ripple"],
+        "correctIndex": 1,
+        "explanation": "I/O and heavy computation should run off the Main Thread so rendering stays smooth."
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "id": "ios-uikit-vs-swiftui",
+    "categoryId": "ios",
+    "folderName": "iOS",
+    "fileName": "uikit-vs-swiftui.md",
+    "title": "UIKit vs. SwiftUI",
+    "summary": "Imperative view mutations compared to declarative state-driven iOS UI.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The difference between imperative UIKit and declarative SwiftUI.",
+      "Why SwiftUI reduces UI synchronization bugs.",
+      "When teams still mix both frameworks."
+    ],
+    "bigIdea": "UIKit is giving step-by-step driving directions ('turn left, update label, hide spinner'). SwiftUI is entering a destination ('show the user profile when loaded') and letting the framework handle the route.",
+    "howItWorks": [
+      "UIKit mutates live view objects manually inside callbacks and delegate methods.",
+      "SwiftUI describes what the UI should look like for a given state struct.",
+      "Whenever @State changes, SwiftUI diffs and refreshes only the affected views."
+    ],
+    "exampleLanguage": "swift",
+    "exampleCode": "struct CounterView: View {\n    @State private var count = 0\n\n    var body: some View {\n        Button(\"Tapped \\(count) times\") { count += 1 }\n    }\n}",
+    "commonMistakes": [
+      "Treating SwiftUI like a drop-in replacement for every legacy UIKit API without checking OS targets.",
+      "Storing mutable view logic inside massive view controllers in UIKit."
+    ],
+    "quickSummary": [
+      "SwiftUI is state-driven and ideal for modern iOS features.",
+      "UIKit remains useful for fine-grained control and older codebases."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which paradigm best describes SwiftUI?",
+        "options": ["Declarative (UI is a function of state)", "Imperative manual mutation", "XML-based layout engine"],
+        "correctIndex": 0,
+        "explanation": "SwiftUI computes the interface from current state rather than requiring manual view mutations."
+      },
+      {
+        "prompt": "What triggers SwiftUI to re-evaluate a view's body?",
+        "options": ["A change to an observed state value like @State", "Calling viewDidLoad() manually", "Every network packet globally"],
+        "correctIndex": 0,
+        "explanation": "Updating @State or other observed state tells SwiftUI to diff and refresh affected views."
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "id": "rn-bridge-vs-jsi",
+    "categoryId": "cross-platform",
+    "folderName": "Cross-Platform",
+    "fileName": "react-native-bridge-vs-jsi.md",
+    "title": "React Native Bridge vs. JSI",
+    "summary": "How JavaScript talks to native Android and iOS APIs without JSON bottlenecks.",
+    "level": "Intermediate",
+    "readTimeMinutes": 5,
+    "whatYouWillLearn": [
+      "How the classic asynchronous JSON bridge worked.",
+      "How JSI (JavaScript Interface) enables direct synchronous calls.",
+      "Why the new architecture improves gestures and scrolling."
+    ],
+    "bigIdea": "The old bridge was like passing handwritten JSON notes through a mail slot. JSI gives JavaScript a direct phone line to native C++ objects with zero serialization delay.",
+    "howItWorks": [
+      "Legacy Bridge serialized messages to JSON, queued them asynchronously, and deserialized on the native side.",
+      "JSI exposes C++ HostObjects directly to the JavaScript engine (e.g., Hermes).",
+      "TurboModules and Fabric build on JSI for faster, synchronous-capable native calls."
+    ],
+    "exampleLanguage": "javascript",
+    "exampleCode": "// Conceptually, JSI lets JS invoke native methods directly without JSON queues\nconst screenWidth = global.nativeLayout.getWidth();\nconsole.log('Width:', screenWidth);",
+    "commonMistakes": [
+      "Assuming cross-platform JS always runs slower because of the legacy bridge.",
+      "Sending massive arrays across the old bridge on every scroll frame."
+    ],
+    "quickSummary": [
+      "The legacy bridge relied on asynchronous JSON serialization.",
+      "JSI removes serialization overhead by connecting JS directly to C++."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What was the main bottleneck of the legacy React Native bridge?",
+        "options": ["Asynchronous JSON serialization and queuing", "Lack of Android support", "Inability to render text"],
+        "correctIndex": 0,
+        "explanation": "Frequent JSON encoding/decoding across threads caused latency in high-frequency UI updates."
+      },
+      {
+        "prompt": "What does JSI allow JavaScript to do directly?",
+        "options": ["Hold references to C++ HostObjects and call native methods", "Replace Swift with Python", "Bypass device permissions"],
+        "correctIndex": 0,
+        "explanation": "JSI binds native C++ interfaces directly inside the JS runtime for low-overhead interop."
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "id": "arch-offline-first",
+    "categoryId": "app-architecture",
+    "folderName": "App-Architecture",
+    "fileName": "offline-first-architecture.md",
+    "title": "Offline-First Architecture",
+    "summary": "Designing mobile apps that read from local storage first and sync reliably.",
+    "level": "Intermediate",
+    "readTimeMinutes": 5,
+    "whatYouWillLearn": [
+      "Why mobile networks should be treated as unreliable by default.",
+      "The single-source-of-truth local database pattern.",
+      "How queued writes sync back when connectivity returns."
+    ],
+    "bigIdea": "A field reporter writes notes in a pocket notebook first, then emails the editor when signal returns. Offline-first apps treat local storage as the notebook and the server as the backup desk.",
+    "howItWorks": [
+      "UI always reads from the local cache or database, never waiting blindly on HTTP.",
+      "Background sync fetches fresh data, updates local storage, and triggers reactive UI updates.",
+      "User edits save locally with a pending flag and flush via a retry queue when online."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "Future<List<Article>> loadArticles() async {\n  final cached = await localDb.getArticles();\n  unawaited(syncFromServer()); // Refresh cache quietly\n  return cached;\n}",
+    "commonMistakes": [
+      "Showing blank spinners every time the user enters a tunnel or elevator.",
+      "Ignoring conflict resolution when the same record changes on two devices."
+    ],
+    "quickSummary": [
+      "Serve reads immediately from local storage (single source of truth).",
+      "Queue mutations and retry safely when connectivity resumes."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "In an offline-first app, where should the UI read data from first?",
+        "options": ["The local database or cache", "Only from a live REST call", "Clipboard memory"],
+        "correctIndex": 0,
+        "explanation": "Reading locally makes apps feel instant and keeps them usable without a stable network."
+      },
+      {
+        "prompt": "How should user edits be handled while offline?",
+        "options": ["Discard them immediately", "Save locally and queue a background sync", "Crash the app"],
+        "correctIndex": 1,
+        "explanation": "Persisting edits locally prevents data loss and lets a sync worker upload them later."
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "id": "deploy-app-store-review",
+    "categoryId": "deployment",
+    "folderName": "Deployment",
+    "fileName": "app-store-review-basics.md",
+    "title": "App Store Review Basics",
+    "summary": "Key checks Google Play and Apple App Store reviewers run before launch.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The most common reasons mobile app submissions get rejected.",
+      "Why privacy labels and test credentials matter.",
+      "How staged rollouts limit post-launch risk."
+    ],
+    "bigIdea": "Submitting an app is like airport security: pack clean documents, label what you carry (privacy data), and make sure reviewers can unlock the suitcase (demo account) without guessing.",
+    "howItWorks": [
+      "Automated checks scan binaries for SDK compliance, malware, and missing permissions text.",
+      "Human reviewers test core flows, login screens, metadata accuracy, and crash stability.",
+      "Accurate privacy disclosures and clear release notes speed up approvals."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Pre-submission checklist:\n- No placeholder text or dead buttons\n- Valid demo login if auth is required\n- Accurate privacy policy & permission strings",
+    "commonMistakes": [
+      "Forgetting to provide a working demo account when the app requires sign-in.",
+      "Requesting invasive permissions (like background location) without explaining why."
+    ],
+    "quickSummary": [
+      "Treat reviewers like first-time users with zero context.",
+      "Use staged rollouts (e.g., 10% -> 50% -> 100%) to catch surprises early."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What should you always include if your app requires signing in to explore features?",
+        "options": ["A working demo/test account", "Only screenshots", "Hardcoded admin passwords in UI"],
+        "correctIndex": 0,
+        "explanation": "Reviewers must be able to test core functionality without registering with real personal accounts."
+      },
+      {
+        "prompt": "Why do teams use staged rollouts after store approval?",
+        "options": ["To detect crashes early before 100% of users update", "To bypass app review", "To shrink APK size"],
+        "correctIndex": 0,
+        "explanation": "Gradual rollouts limit blast radius if a subtle production issue slips through testing."
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "id": "ui-mobile-accessibility",
+    "categoryId": "ui-ux",
+    "folderName": "UI-UX",
+    "fileName": "mobile-accessibility-basics.md",
+    "title": "Mobile Accessibility Basics",
+    "summary": "Screen readers, contrast ratios, dynamic text scaling, and semantic labels.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "How TalkBack and VoiceOver navigate mobile UIs.",
+      "Why dynamic font scaling prevents clipped layouts.",
+      "How contrast and semantic labels improve usability for everyone."
+    ],
+    "bigIdea": "Accessibility is like curb cuts on sidewalks — designed for wheelchairs, yet helpful for parents with strollers, travelers with luggage, and everyone using a phone in bright sunlight.",
+    "howItWorks": [
+      "Screen readers announce each control's semantic label, role, and state.",
+      "Users can increase system text size globally; avoid fixed-height text containers.",
+      "Aim for at least 4.5:1 contrast for normal body text against its background."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "IconButton(\n  onPressed: onToggleBookmark,\n  tooltip: 'Bookmark topic', // Read aloud by screen readers\n  icon: const Icon(Icons.bookmark_border),\n)",
+    "commonMistakes": [
+      "Relying solely on red/green color without text or icon indicators.",
+      "Giving icon-only buttons no semantic label or tooltip."
+    ],
+    "quickSummary": [
+      "Label every icon-only action clearly for TalkBack and VoiceOver.",
+      "Test layouts with large system font sizes and high contrast."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What is the minimum recommended contrast ratio for normal body text?",
+        "options": ["1.5:1", "4.5:1", "12:1"],
+        "correctIndex": 1,
+        "explanation": "WCAG AA recommends at least 4.5:1 contrast for normal-sized text readability."
+      },
+      {
+        "prompt": "Why should icon-only buttons always include a tooltip or semantic label?",
+        "options": ["So screen readers announce what the button does", "To make icons render faster", "To change button colors"],
+        "correctIndex": 0,
+        "explanation": "Without a label, VoiceOver or TalkBack can only announce an unlabelled button."
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "id": "res-learning-roadmap",
+    "categoryId": "resources",
+    "folderName": "Resources",
+    "fileName": "learning-roadmap.md",
+    "title": "4-Week Beginner Study Path",
+    "summary": "A structured month-long plan to master mobile fundamentals.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "A clear weekly sequence through all seven hub categories.",
+      "How to pair reading concepts with self-check quizzes."
+    ],
+    "bigIdea": "Trying to learn Android, iOS, architecture, and deployment simultaneously feels overwhelming. A calm weekly sequence turns fundamentals into intuition.",
+    "howItWorks": [
+      "Week 1: Platform lifecycles (Android Activity Lifecycle, Main Thread, iOS ARC, UIKit vs. SwiftUI).",
+      "Week 2: Cross-platform models (Flutter Widget Tree, React Native JSI) and UI/UX basics.",
+      "Week 3: Architecture & data (MVVM, Offline-First, State Management, APIs).",
+      "Week 4: Performance & shipping (APK/AAB/IPA, App Signing, Store Review, Frame Rate)."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Daily habit (10 min):\n1. Read 1 concept guide\n2. Write 1 takeaway note\n3. Complete the 2-question quiz",
+    "commonMistakes": [
+      "Jumping straight into complex frameworks before understanding lifecycles and threads."
+    ],
+    "quickSummary": [
+      "Consistency beats marathon cramming — 10 focused minutes a day works wonders.",
+      "Explain concepts in your own words to lock them in."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which topic is best studied first before diving into complex app architecture?",
+        "options": ["Platform lifecycles and the UI thread", "Micro-optimizing release flags", "Custom shader math"],
+        "correctIndex": 0,
+        "explanation": "Understanding lifecycles and the main thread makes architecture decisions immediately clear."
+      },
+      {
+        "prompt": "What reinforces a concept most effectively after reading it?",
+        "options": ["Testing yourself and writing a short summary in your own words", "Closing the tab immediately", "Memorizing random API names"],
+        "correctIndex": 0,
+        "explanation": "Active recall (quizzes and notes) cements mental models far better than passive rereading."
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "id": "res-android-vs-ios-terms",
+    "categoryId": "resources",
+    "folderName": "Resources",
+    "fileName": "android-vs-ios-terminology.md",
+    "title": "Android vs. iOS Terminology",
+    "summary": "Side-by-side cheat sheet mapping equivalent concepts across platforms.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "Equivalent UI, layout, storage, and store concepts between Android and iOS.",
+      "How to translate tutorials between both ecosystems effortlessly."
+    ],
+    "bigIdea": "Android and iOS speak different dialects for the exact same engineering ideas — once you hold a translation table, learning the second platform is twice as fast.",
+    "howItWorks": [
+      "Density unit: Android dp <-> iOS pt.",
+      "Declarative UI: Jetpack Compose <-> SwiftUI.",
+      "Store binary: AAB / APK <-> IPA.",
+      "Local preferences: DataStore / SharedPreferences <-> UserDefaults.",
+      "Screen reader: TalkBack <-> VoiceOver."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Android            | iOS\n-------------------+-------------------\nJetpack Compose    | SwiftUI\nGoogle Play (AAB)  | App Store (IPA)\nTalkBack           | VoiceOver\ndp (density px)    | pt (points)",
+    "commonMistakes": [
+      "Assuming a concept does not exist on the other platform just because its name differs."
+    ],
+    "quickSummary": [
+      "Learn the underlying pattern once, then map the platform-specific name.",
+      "Keep this table handy when reading cross-platform docs."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What is the iOS equivalent of Android's Jetpack Compose?",
+        "options": ["SwiftUI", "TestFlight", "CoreData"],
+        "correctIndex": 0,
+        "explanation": "Both Jetpack Compose and SwiftUI are modern declarative UI toolkits."
+      },
+      {
+        "prompt": "What is the iOS equivalent of Android's dp (density-independent pixel)?",
+        "options": ["pt (point)", "em", "fps"],
+        "correctIndex": 0,
+        "explanation": "Both dp on Android and pt on iOS scale consistently across screen densities."
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "id": "android-fragment-vs-activity",
+    "categoryId": "android",
+    "folderName": "Android",
+    "fileName": "fragment-vs-activity.md",
+    "title": "Fragment vs. Activity",
+    "summary": "How Android separates full-screen containers from reusable UI pieces.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The role of an Activity versus a Fragment.",
+      "Why single-Activity architecture became popular.",
+      "How Fragments complicate lifecycles with a separate view lifecycle."
+    ],
+    "bigIdea": "An Activity is a theater stage; Fragments are modular scene backdrops that can slide in, swap out, or appear side-by-side on tablets without rebuilding the entire theater.",
+    "howItWorks": [
+      "An Activity hosts the window and connects to the Android OS.",
+      "A Fragment lives inside an Activity and represents a reusable slice of UI.",
+      "Modern Compose apps often use one Activity and swap Composable screens directly."
+    ],
+    "exampleLanguage": "kotlin",
+    "exampleCode": "// Modern Android apps often prefer a single Activity host:\nclass MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent { MyApp() }\n    }\n}",
+    "commonMistakes": [
+      "Using the Fragment lifecycle instead of viewLifecycleOwner when observing UI streams."
+    ],
+    "quickSummary": [
+      "Activities represent OS-level entry windows; Fragments encapsulate modular UI.",
+      "In Jetpack Compose, Composables replace most Fragment use cases."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Can a Fragment exist completely on its own without a host Activity?",
+        "options": ["No, it must live inside an Activity", "Yes, like a standalone OS app", "Only on Android tablets"],
+        "correctIndex": 0,
+        "explanation": "Fragments are hosted within an Activity's window and lifecycle."
+      },
+      {
+        "prompt": "What often replaces multiple Fragments in modern Jetpack Compose apps?",
+        "options": ["A single Activity hosting Composable destinations", "Static XML files", "Background Services"],
+        "correctIndex": 0,
+        "explanation": "Single-Activity architecture with Navigation Compose simplifies lifecycle handling."
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "id": "ios-app-lifecycle",
+    "categoryId": "ios",
+    "folderName": "iOS",
+    "fileName": "ios-app-lifecycle.md",
+    "title": "iOS App Lifecycle",
+    "summary": "Understanding Active, Inactive, Background, and Suspended app states.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The five core execution states of an iOS app.",
+      "What happens when a user swipes home or receives a call.",
+      "How SwiftUI observes lifecycle changes with scenePhase."
+    ],
+    "bigIdea": "An iOS app is like a lamp with a dimmer switch: full brightness when active, dimmed briefly during interruptions, tucked in a drawer when backgrounded, and unplugged in Suspended mode.",
+    "howItWorks": [
+      "Not Running -> Inactive (transition/interruption) -> Active (foreground input).",
+      "Background: App runs brief finite tasks after leaving the screen.",
+      "Suspended: Kept frozen in RAM with zero CPU; OS can purge it anytime for memory."
+    ],
+    "exampleLanguage": "swift",
+    "exampleCode": "@Environment(\\.scenePhase) private var scenePhase\n\n// React cleanly when scenePhase transitions to .background or .active",
+    "commonMistakes": [
+      "Expecting timers or long loops to keep running indefinitely after entering Background."
+    ],
+    "quickSummary": [
+      "Save user edits when transitioning out of Active state.",
+      "Suspended apps can be terminated silently whenever iOS needs memory."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "In which iOS state does the app stay in memory while executing zero code?",
+        "options": ["Suspended", "Active", "Not Running"],
+        "correctIndex": 0,
+        "explanation": "iOS freezes backgrounded apps in the Suspended state to save battery until resumed or purged."
+      },
+      {
+        "prompt": "Which SwiftUI environment value tracks foreground/background transitions?",
+        "options": ["scenePhase", "appBrightness", "memoryCount"],
+        "correctIndex": 0,
+        "explanation": "@Environment(\\.scenePhase) reports .active, .inactive, and .background changes."
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "id": "flutter-stateless-vs-stateful",
+    "categoryId": "cross-platform",
+    "folderName": "Cross-Platform",
+    "fileName": "stateless-vs-stateful-widgets.md",
+    "title": "Stateless vs. Stateful Widgets",
+    "summary": "How Flutter decides when a piece of UI needs internal mutable state.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "When a StatelessWidget is all you need.",
+      "How StatefulWidget pairs an immutable widget with a persistent State object.",
+      "Why calling setState() should stay scoped narrowly."
+    ],
+    "bigIdea": "A printed poster is Stateless — it only changes if you print a new one. A scoreboard with flipping digits is Stateful — its frame stays the same while the numbers update inside.",
+    "howItWorks": [
+      "StatelessWidget rebuilds only when its parent passes new constructor arguments.",
+      "StatefulWidget owns a separate State object that survives rebuilds.",
+      "Calling setState() marks only that State's element dirty for the next frame."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "setState(() {\n  _selected = !_selected;\n});",
+    "commonMistakes": [
+      "Wrapping the entire app screen in one StatefulWidget instead of isolating changing leaves."
+    ],
+    "quickSummary": [
+      "Default to StatelessWidget until local mutable state is truly needed.",
+      "Keep setState() calls focused on the smallest possible subtree."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which object persists across rebuilds of a StatefulWidget?",
+        "options": ["Its paired State object", "Every local variable inside build()", "The ThemeData class"],
+        "correctIndex": 0,
+        "explanation": "Flutter replaces immutable Widget blueprints while keeping the State object alive."
+      },
+      {
+        "prompt": "What does calling setState() tell Flutter to do?",
+        "options": ["Schedule a rebuild of that State's Element", "Restart the entire Dart VM", "Clear local storage"],
+        "correctIndex": 0,
+        "explanation": "setState() marks the element dirty so Flutter re-invokes build() on the next frame."
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "id": "ui-safe-areas-and-notches",
+    "categoryId": "ui-ux",
+    "folderName": "UI-UX",
+    "fileName": "safe-areas-and-notches.md",
+    "title": "Safe Areas & Notches",
+    "summary": "Keeping text and buttons clear of camera cutouts, status bars, and home indicators.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "What screen insets modern phones introduce.",
+      "Difference between visual backgrounds and interactive safe areas.",
+      "How edge-to-edge layouts remain gorgeous without hiding content."
+    ],
+    "bigIdea": "A Safe Area is like the margin on a printed book page: the paper color stretches edge-to-edge, while the readable words stay comfortably inside the printable rectangle.",
+    "howItWorks": [
+      "Operating systems expose inset measurements (top status bar/notch, bottom gesture bar).",
+      "Backgrounds and media can bleed behind bars for an immersive edge-to-edge feel.",
+      "Interactive controls, headers, and bottom navbars pad themselves inside safe insets."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "Scaffold(\n  body: SafeArea(\n    child: ListView(children: const [Text('Always readable')]),\n  ),\n)",
+    "commonMistakes": [
+      "Hardcoding magic padding like top: 44 instead of reading real OS safe insets."
+    ],
+    "quickSummary": [
+      "Let backgrounds bleed edge-to-edge; keep controls inside safe insets.",
+      "Never hardcode notch heights — devices vary widely."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What should generally extend behind status bars or home gesture indicators?",
+        "options": ["Decorative backgrounds or full-bleed media", "Tiny tap buttons", "Required form inputs"],
+        "correctIndex": 0,
+        "explanation": "Full-bleed backgrounds look modern while interactive controls stay safely inside insets."
+      },
+      {
+        "prompt": "Why is hardcoding top padding (e.g., 44 px) risky?",
+        "options": ["Notches, islands, and status bars vary by device and orientation", "Padding is illegal on iOS", "It disables dark mode"],
+        "correctIndex": 0,
+        "explanation": "Always read dynamic safe area insets from the OS/framework."
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "id": "arch-clean-architecture",
+    "categoryId": "app-architecture",
+    "folderName": "App-Architecture",
+    "fileName": "clean-architecture-intuition.md",
+    "title": "Clean Architecture Intuition",
+    "summary": "Keeping core business rules independent from UI frameworks and databases.",
+    "level": "Intermediate",
+    "readTimeMinutes": 5,
+    "whatYouWillLearn": [
+      "The dependency rule: outer details depend on inner business logic.",
+      "The three practical layers: Presentation, Domain, and Data.",
+      "When Clean Architecture helps vs. adds unnecessary ceremony."
+    ],
+    "bigIdea": "A car engine (Domain rules) should not care whether the dashboard uses analog needles or a digital screen (Presentation). You can swap the dashboard without redesigning the engine.",
+    "howItWorks": [
+      "Domain holds pure models and use cases with zero UI or SDK imports.",
+      "Data implements repository interfaces using APIs, caches, or SQLite.",
+      "Presentation displays state and calls domain/repository operations."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "// Presentation depends on abstract contract, not HTTP details\nabstract class TopicRepository {\n  Future<List<String>> fetchTitles();\n}",
+    "commonMistakes": [
+      "Creating dozens of empty pass-through wrapper classes for a tiny 2-screen app."
+    ],
+    "quickSummary": [
+      "Point dependencies inward toward pure business logic.",
+      "Scale architecture complexity to match actual project size."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which layer in Clean Architecture should have the fewest framework dependencies?",
+        "options": ["Domain (business rules & models)", "Network HTTP client", "UI widgets"],
+        "correctIndex": 0,
+        "explanation": "Keeping Domain pure makes core rules stable, reusable, and fast to unit test."
+      },
+      {
+        "prompt": "What is the Dependency Rule?",
+        "options": ["Source dependencies point inward toward high-level policies", "Domain imports UI screens", "Database imports every widget"],
+        "correctIndex": 0,
+        "explanation": "Outer frameworks adapt to inner contracts so swapping APIs or UI stays safe."
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "id": "deploy-app-signing",
+    "categoryId": "deployment",
+    "folderName": "Deployment",
+    "fileName": "app-signing-explained.md",
+    "title": "App Signing Explained",
+    "summary": "Certificates, keystores, and why app stores verify cryptographic signatures.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "How digital signing proves an app update came from the real author.",
+      "Difference between Android upload keys and iOS distribution certificates.",
+      "Why losing or leaking signing keys is critical."
+    ],
+    "bigIdea": "App signing is a tamper-proof wax seal stamped with a private ring. Anyone can verify the seal matches your public mark, and nobody else can forge an update under your app's name.",
+    "howItWorks": [
+      "You sign release binaries locally or in CI using a private key.",
+      "Google Play / App Store verify the signature matches the existing app record.",
+      "Devices reject updates signed by a different key to prevent hijacking."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Private key (kept secret!) -> signs release binary\nApp store / OS             -> verifies public signature on install",
+    "commonMistakes": [
+      "Committing .jks keystores, .p12 certificates, or passwords into Git repositories."
+    ],
+    "quickSummary": [
+      "Never commit signing keys or passwords to source control.",
+      "Use Play App Signing / managed CI secrets for safe key recovery."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Why do Android and iOS reject app updates signed with a different key?",
+        "options": ["To prevent attackers from spoofing updates to an existing app", "To slow down downloads", "To enforce dark mode"],
+        "correctIndex": 0,
+        "explanation": "Cryptographic signatures guarantee continuity of authorship across every release."
+      },
+      {
+        "prompt": "Where should release signing keys live?",
+        "options": ["Secure secret storage outside Git", "Publicly inside README.md", "Inside the preview/ folder"],
+        "correctIndex": 0,
+        "explanation": "Leaking a signing key compromises app authenticity; always store keys in secure vaults."
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "id": "android-intents-explained",
+    "categoryId": "android",
+    "folderName": "Android",
+    "fileName": "intents-explained.md",
+    "title": "Intents Explained",
+    "summary": "Explicit vs. implicit intents for navigating screens and opening other apps.",
+    "level": "Beginner",
+    "readTimeMinutes": 3,
+    "whatYouWillLearn": [
+      "How Android components communicate using Intent objects.",
+      "When to use an explicit intent versus an implicit intent.",
+      "How to pass small, safe extras between destinations."
+    ],
+    "bigIdea": "An explicit Intent is an envelope with an exact street address ('deliver to SettingsActivity'). An implicit Intent is a request ('someone who can open a web link, please handle this URL').",
+    "howItWorks": [
+      "Explicit intents name the target component class directly inside your app.",
+      "Implicit intents specify an action (like ACTION_VIEW) and data URI.",
+      "Android resolves matching apps or shows a chooser sheet."
+    ],
+    "exampleLanguage": "kotlin",
+    "exampleCode": "val openWeb = Intent(Intent.ACTION_VIEW, Uri.parse(\"https://developer.android.com\"))\nstartActivity(openWeb)",
+    "commonMistakes": [
+      "Passing huge bitmaps or lists inside Intent extras (risking TransactionTooLargeException)."
+    ],
+    "quickSummary": [
+      "Use explicit intents inside your app and implicit intents across apps.",
+      "Pass small IDs in extras rather than massive objects."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which intent type opens a web URL using whichever browser the user prefers?",
+        "options": ["Implicit intent (ACTION_VIEW)", "Static broadcast only", "Database query"],
+        "correctIndex": 0,
+        "explanation": "Implicit intents describe the desired action and let Android pick an installed app to handle it."
+      },
+      {
+        "prompt": "What should you pass through Intent extras for large items?",
+        "options": ["A lightweight ID to load the full object from storage", "Full high-res bitmap byte arrays", "Entire SQL tables"],
+        "correctIndex": 0,
+        "explanation": "Binder transaction buffers have strict size limits; pass IDs instead of raw large payloads."
+      }
+    ]
+  }
+]

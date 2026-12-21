@@ -430,6 +430,7 @@ const TOPICS = [
       },
     ],
   },
+  /* DAILY_TOPICS_INSERT_HERE */
 ];
 
 const STORAGE_KEY = "mobile_dev_hub_preview_state_v2";

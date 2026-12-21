@@ -1,0 +1,59 @@
+name: Daily 30-Day Curriculum Publisher
+
+on:
+  schedule:
+    # Runs every day at 06:30 UTC (12:00 PM IST)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily-topic:
+    name: Publish Next Daily Topic & Sync Apps
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Publish next queued topic
+        id: publish
+        run: node scripts/publish-daily-topic.js
+
+      - name: Validate preview JavaScript syntax
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          node --check preview/app.js
+          node --check preview/serve.js
+
+      - name: Set up Flutter
+        if: steps.publish.outputs.published == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Analyze & test Flutter app before committing
+        if: steps.publish.outputs.published == 'true'
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Commit and push daily update
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat(day-${{ steps.publish.outputs.day }}): add ${{ steps.publish.outputs.title }}"
+          git push origin main
