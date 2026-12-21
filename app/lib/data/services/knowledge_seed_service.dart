@@ -1,0 +1,327 @@
+import '../../domain/models/knowledge_topic.dart';
+import '../../domain/models/topic_category.dart';
+
+/// Provides bundled starter categories and concept articles aligned with the
+/// seven root folders of the Mobile Development Knowledge Hub repository.
+class KnowledgeSeedService {
+  const KnowledgeSeedService();
+
+  /// Returns all knowledge hub categories in repository display order.
+  List<TopicCategory> fetchCategories() {
+    return const [
+      TopicCategory(
+        id: 'android',
+        title: 'Android',
+        folderName: 'Android',
+        description: 'OS fundamentals, lifecycles, components, and Compose.',
+        accentColorValue: 0xFF2E7D32,
+      ),
+      TopicCategory(
+        id: 'ios',
+        title: 'iOS',
+        folderName: 'iOS',
+        description: 'App states, SwiftUI vs. UIKit, ARC memory management.',
+        accentColorValue: 0xFF3949AB,
+      ),
+      TopicCategory(
+        id: 'cross-platform',
+        title: 'Cross-Platform',
+        folderName: 'Cross-Platform',
+        description: 'Flutter widget trees, React Native JSI, and shared code.',
+        accentColorValue: 0xFF00838F,
+      ),
+      TopicCategory(
+        id: 'ui-ux',
+        title: 'UI & UX',
+        folderName: 'UI-UX',
+        description: 'Touch targets, safe areas, navigation, and accessibility.',
+        accentColorValue: 0xFFC2185B,
+      ),
+      TopicCategory(
+        id: 'app-architecture',
+        title: 'Architecture & Data',
+        folderName: 'App-Architecture',
+        description: 'MVVM, Clean Architecture, state, APIs, and caching.',
+        accentColorValue: 0xFFEF6C00,
+      ),
+      TopicCategory(
+        id: 'deployment',
+        title: 'Deployment',
+        folderName: 'Deployment',
+        description: 'Code signing, APK/AAB/IPA, store review, and profiling.',
+        accentColorValue: 0xFF5E35B1,
+      ),
+      TopicCategory(
+        id: 'resources',
+        title: 'Resources',
+        folderName: 'Resources',
+        description: 'Templates, glossaries, cheat sheets, and study guides.',
+        accentColorValue: 0xFF455A64,
+      ),
+    ];
+  }
+
+  /// Returns starter concept topics covering every hub category.
+  List<KnowledgeTopic> fetchTopics() {
+    return const [
+      KnowledgeTopic(
+        id: 'android-activity-lifecycle',
+        categoryId: 'android',
+        title: 'Activity Lifecycle',
+        fileName: 'activity-lifecycle.md',
+        summary: 'How Android creates, pauses, stops, and destroys screens.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 4,
+        whatYouWillLearn: [
+          'Why Android manages screen lifecycles automatically.',
+          'The difference between Created, Started, and Resumed states.',
+          'Where to allocate and release resources safely.',
+        ],
+        bigIdea:
+            'Think of an Activity like a stage play. Android is the stage manager: it opens the curtain when a user arrives, pauses the scene when a phone call interrupts, and packs up the set when memory is needed elsewhere.',
+        howItWorks: [
+          'onCreate(): Initialize UI layout and bind state once.',
+          'onStart(): The screen becomes visible to the user.',
+          'onResume(): The screen is in the foreground and accepts input.',
+          'onPause(): Another window partially covers it; pause transient animations.',
+          'onStop(): The screen is completely hidden; stop heavy updates.',
+          'onDestroy(): Final cleanup before the Activity instance is reclaimed.',
+        ],
+        exampleLanguage: 'kotlin',
+        exampleCode: '''override fun onPause() {
+    super.onPause()
+    // Pause lightweight foreground work when user leaves the screen.
+    videoPlayer.pause()
+}''',
+        commonMistakes: [
+          'Running network calls directly inside onCreate() without lifecycle awareness.',
+          'Holding static references to an Activity, causing memory leaks.',
+        ],
+        quickSummary: [
+          'Match setup and teardown callbacks symmetrically.',
+          'Never assume an app stays alive while backgrounded.',
+          'Save critical UI state before leaving the foreground.',
+        ],
+      ),
+      KnowledgeTopic(
+        id: 'ios-arc-memory-management',
+        categoryId: 'ios',
+        title: 'ARC Memory Management',
+        fileName: 'arc-memory-management.md',
+        summary: 'Automatic Reference Counting, strong vs. weak references.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 5,
+        whatYouWillLearn: [
+          'How Swift tracks object lifetimes using reference counts.',
+          'What creates a retain cycle between two objects.',
+          'When to use weak or unowned references.',
+        ],
+        bigIdea:
+            'Imagine a library book with a checkout counter. As long as at least one person strongly holds the book, it stays off the shelf. When everyone returns it (count hits zero), memory is freed immediately.',
+        howItWorks: [
+          'Every strong reference to a class instance increments its count by 1.',
+          'When a strong reference leaves scope or becomes nil, the count drops by 1.',
+          'When the count reaches 0, Swift calls deinit and frees the memory.',
+          'A weak reference observes an object without increasing its retain count.',
+        ],
+        exampleLanguage: 'swift',
+        exampleCode: '''class ProfileLoader {
+    var onComplete: (() -> Void)?
+
+    func load() {
+        // Capture self weakly so the closure does not trap ProfileLoader.
+        onComplete = { [weak self] in
+            self?.refreshUI()
+        }
+    }
+}''',
+        commonMistakes: [
+          'Forgetting [weak self] in long-lived escaping closures.',
+          'Using strong delegate properties instead of weak var delegate.',
+        ],
+        quickSummary: [
+          'ARC runs at compile time, not as a stop-the-world garbage collector.',
+          'Break parent-child cycles with weak references.',
+        ],
+      ),
+      KnowledgeTopic(
+        id: 'flutter-widget-tree',
+        categoryId: 'cross-platform',
+        title: 'Flutter Widget Tree',
+        fileName: 'flutter-widget-tree.md',
+        summary: 'Understanding Widget, Element, and RenderObject trees.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 4,
+        whatYouWillLearn: [
+          'Why Flutter widgets are lightweight, immutable blueprints.',
+          'How the Element tree reconciles UI updates efficiently.',
+          'What the RenderObject tree actually measures and paints.',
+        ],
+        bigIdea:
+            'Widgets are architectural blueprints, Elements are the site supervisors keeping track of what is already built, and RenderObjects are the actual walls painted on screen.',
+        howItWorks: [
+          'Your build() method returns a tree of immutable Widget descriptions.',
+          'Flutter compares new widgets against existing Elements using runtimeType and Key.',
+          'Unchanged RenderObjects stay in place while only modified properties repaint.',
+        ],
+        exampleLanguage: 'dart',
+        exampleCode: '''class GreetingCard extends StatelessWidget {
+  const GreetingCard({super.key, required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(child: Text('Hello, \$name'));
+  }
+}''',
+        commonMistakes: [
+          'Putting heavy computation or API requests inside build().',
+          'Rebuilding the entire screen when only one small label changed.',
+        ],
+        quickSummary: [
+          'Keep build() fast, pure, and side-effect free.',
+          'Use const constructors so Flutter can skip unnecessary work.',
+        ],
+      ),
+      KnowledgeTopic(
+        id: 'ui-touch-targets',
+        categoryId: 'ui-ux',
+        title: 'Touch Targets & Thumb Zone',
+        fileName: 'touch-targets-and-thumb-zone.md',
+        summary: 'Designing comfortable, accurate one-handed interactions.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 3,
+        whatYouWillLearn: [
+          'Minimum recommended tap target sizes on Android and iOS.',
+          'Why primary actions belong inside the natural thumb arc.',
+          'How spacing prevents accidental mis-taps.',
+        ],
+        bigIdea:
+            'A fingertip is far wider than a mouse cursor. Designing mobile tap targets like desktop links forces users to squint and tap twice.',
+        howItWorks: [
+          'Android Material guidelines recommend at least 48x48 dp tap areas.',
+          'Apple Human Interface Guidelines recommend at least 44x44 pt.',
+          'Place frequent navigation and primary actions near the bottom edge.',
+        ],
+        exampleLanguage: 'dart',
+        exampleCode: '''// Ensure small icons remain easy to tap with generous constraints.
+IconButton(
+  onPressed: onBookmark,
+  constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+  icon: const Icon(Icons.bookmark_border),
+)''',
+        commonMistakes: [
+          'Making destructive buttons sit directly beside frequent actions.',
+          'Sizing tap areas strictly around tiny 16px icons with no padding.',
+        ],
+        quickSummary: [
+          'Target 44–48 logical units minimum for every interactive control.',
+          'Optimize primary flows for comfortable one-handed reach.',
+        ],
+      ),
+      KnowledgeTopic(
+        id: 'arch-mvvm-explained',
+        categoryId: 'app-architecture',
+        title: 'MVVM Explained',
+        fileName: 'mvc-mvp-mvvm-compared.md',
+        summary: 'Separating UI rendering, presentation state, and data.',
+        level: TopicLevel.intermediate,
+        readTimeMinutes: 5,
+        whatYouWillLearn: [
+          'The responsibilities of Model, View, and ViewModel.',
+          'Why unidirectional data flow makes bugs easier to trace.',
+          'How MVVM improves testability without spinning up UI widgets.',
+        ],
+        bigIdea:
+            'A restaurant kitchen runs smoothly when waiters (Views) do not cook food, chefs (Models/Repositories) do not seat guests, and the order ticket coordinator (ViewModel) keeps everyone synchronized.',
+        howItWorks: [
+          'Views render immutable UI state and forward user actions to ViewModels.',
+          'ViewModels hold UI state, invoke Repositories, and notify listeners.',
+          'Repositories hide where data comes from (memory cache, DB, or network).',
+        ],
+        exampleLanguage: 'dart',
+        exampleCode: '''class CounterViewModel extends ChangeNotifier {
+  int _count = 0;
+  int get count => _count;
+
+  void increment() {
+    _count++;
+    notifyListeners();
+  }
+}''',
+        commonMistakes: [
+          'Letting Views call HTTP clients or databases directly.',
+          'Storing BuildContext or widget references inside ViewModels.',
+        ],
+        quickSummary: [
+          'Keep Views lean and reactive.',
+          'Test ViewModels independently as plain Dart classes.',
+        ],
+      ),
+      KnowledgeTopic(
+        id: 'deploy-apk-aab-ipa',
+        categoryId: 'deployment',
+        title: 'APK vs. AAB vs. IPA',
+        fileName: 'apk-vs-aab-vs-ipa.md',
+        summary: 'Mobile packaging formats and how stores deliver lean installs.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 3,
+        whatYouWillLearn: [
+          'The purpose of APK and AAB on Android.',
+          'How IPA bundles iOS apps for TestFlight and the App Store.',
+          'Why app stores split deliveries per device architecture.',
+        ],
+        bigIdea:
+            'An APK is a ready-to-wear suitcase containing every outfit size. An AAB is a tailor blueprint that lets Google Play ship only the clothes that fit the user’s phone.',
+        howItWorks: [
+          'APK (Android Package Kit): Direct installable binary for testing and sideloading.',
+          'AAB (Android App Bundle): Upload format Google Play optimizes per device ABI and screen density.',
+          'IPA (iOS App Store Package): Signed archive distributed via App Store Connect or TestFlight.',
+        ],
+        exampleLanguage: 'bash',
+        exampleCode: '''# Generate optimized store bundles with Flutter
+flutter build appbundle --release
+flutter build ipa --release''',
+        commonMistakes: [
+          'Uploading debug builds instead of signed release artifacts.',
+          'Ignoring unused assets that bloat download size across every format.',
+        ],
+        quickSummary: [
+          'Use APKs for quick local installs; upload AABs to Google Play.',
+          'Always code-sign release binaries before distribution.',
+        ],
+      ),
+      KnowledgeTopic(
+        id: 'res-mobile-glossary',
+        categoryId: 'resources',
+        title: 'Mobile Dev Glossary',
+        fileName: 'mobile-dev-glossary.md',
+        summary: 'Plain-English definitions of core mobile terms.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 3,
+        whatYouWillLearn: [
+          'Core terminology shared across Android, iOS, and Flutter.',
+          'How density-independent units relate to physical pixels.',
+        ],
+        bigIdea:
+            'Learning a new platform gets twice as fast once you realize most jargon describes the same core ideas with different names.',
+        howItWorks: [
+          'dp / pt: Logical units that stay physically consistent across screen densities.',
+          'Main / UI Thread: The single thread responsible for drawing frames and handling taps.',
+          'Jank: Dropped frames when rendering misses the 16.6ms (60 FPS) or 8.3ms (120 FPS) budget.',
+          'Cold Start: Launching an app from scratch when its process is not in memory.',
+        ],
+        exampleLanguage: 'text',
+        exampleCode: '''60 FPS budget  = 1000 ms / 60  ≈ 16.6 ms per frame
+120 FPS budget = 1000 ms / 120 ≈  8.3 ms per frame''',
+        commonMistakes: [
+          'Confusing physical pixels (px) with logical points/dp when sizing layouts.',
+        ],
+        quickSummary: [
+          'Focus on concepts first—platform vocabulary maps cleanly once fundamentals click.',
+        ],
+      ),
+    ];
+  }
+}
