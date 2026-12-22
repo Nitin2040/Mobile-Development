@@ -26,7 +26,14 @@ jobs:
         run: flutter pub get
 
       - name: Analyze Dart code
-        run: flutter analyze
+        run: |
+          if ! flutter analyze --no-pub > /tmp/analyze.log 2>&1; then
+            cat /tmp/analyze.log
+            grep -E "^\s*(error|warning|info) " /tmp/analyze.log | head -n 20 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
 
       - name: Run unit tests
         run: flutter test
