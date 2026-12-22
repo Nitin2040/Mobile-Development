@@ -1,5 +1,6 @@
 import '../../domain/models/knowledge_topic.dart';
 import '../../domain/models/topic_category.dart';
+import '../services/knowledge_seed_service.dart';
 
 /// Single source of truth for knowledge hub categories, topic articles,
 /// bookmarks, reading progress, study notes, and quiz results.
