@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-23 (Day 1/30)
+
+### Daily Curriculum Update
+- Added [`Android/main-thread-and-anr.md`](./Android/main-thread-and-anr.md) — **Main Thread & ANR** (Beginner, 4 min read).
+- Updated `Android/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-21
 
 ### Knowledge Base

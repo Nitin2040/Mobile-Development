@@ -456,6 +456,58 @@ flutter build ipa --release''',
           ),
         ],
       ),
+            KnowledgeTopic(
+        id: 'android-main-thread-and-anr',
+        categoryId: 'android',
+        title: 'Main Thread & ANR',
+        fileName: 'main-thread-and-anr.md',
+        summary: 'Why blocking the UI thread freezes Android apps and triggers ANR dialogs.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 4,
+        whatYouWillLearn: [
+          'What the Android Main (UI) thread is responsible for.',
+          'Why blocking it triggers an Application Not Responding (ANR) dialog.',
+          'How to keep heavy work off the UI thread.',
+        ],
+        bigIdea: 'Think of the Main Thread like a single cashier at a busy store. If one customer takes five minutes counting coins, every other shopper freezes in line behind them.',
+        howItWorks: [
+          'Android draws UI frames and dispatches touch events on a single Main Thread.',
+          'If input events go unhandled for about 5 seconds, the OS displays an ANR dialog.',
+          'Move network calls, disk reads, and heavy parsing to background threads or coroutines.',
+        ],
+        exampleLanguage: 'kotlin',
+        exampleCode: 'lifecycleScope.launch(Dispatchers.IO) {\n    val profile = repository.loadProfile()\n    withContext(Dispatchers.Main) {\n        renderProfile(profile)\n    }\n}',
+        commonMistakes: [
+          'Calling Thread.sleep() or synchronous HTTP requests directly on click handlers.',
+          'Updating UI views directly from a background thread without switching back to Main.',
+        ],
+        quickSummary: [
+          'Keep Main Thread work fast enough to fit within 16.6 ms per frame (60 FPS).',
+          'Offload I/O and CPU-heavy work to background dispatchers.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Roughly how long must the Main Thread stay blocked before Android may trigger an ANR?',
+            options: [
+              'About 16 ms',
+              'About 5 seconds',
+              'About 60 seconds',
+            ],
+            correctIndex: 1,
+            explanation: 'If input events cannot be processed for roughly 5 seconds, Android shows the ANR dialog.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Which work belongs on a background dispatcher rather than the Main Thread?',
+            options: [
+              'Setting a TextView label',
+              'Database queries and network calls',
+              'Handling a button ripple',
+            ],
+            correctIndex: 1,
+            explanation: 'I/O and heavy computation should run off the Main Thread so rendering stays smooth.',
+          ),
+        ],
+      ),
       // DAILY_TOPICS_INSERT_HERE
     ];
   }

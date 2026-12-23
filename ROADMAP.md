@@ -39,7 +39,7 @@ Write concise, intuition-first `.md` guides following `Resources/TOPIC_TEMPLATE.
 - [x] `App-Architecture/mvc-mvp-mvvm-compared.md`
 - [x] `Deployment/apk-vs-aab-vs-ipa.md`
 - [x] `Resources/mobile-dev-glossary.md`
-- [ ] `Android/main-thread-and-anr.md`
+- [x] `Android/main-thread-and-anr.md`
 - [ ] `iOS/uikit-vs-swiftui.md`
 - [ ] `Cross-Platform/react-native-bridge-vs-jsi.md`
 - [ ] `App-Architecture/offline-first-architecture.md`
