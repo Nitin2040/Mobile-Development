@@ -508,6 +508,58 @@ flutter build ipa --release''',
           ),
         ],
       ),
+            KnowledgeTopic(
+        id: 'ios-uikit-vs-swiftui',
+        categoryId: 'ios',
+        title: 'UIKit vs. SwiftUI',
+        fileName: 'uikit-vs-swiftui.md',
+        summary: 'Imperative view mutations compared to declarative state-driven iOS UI.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 4,
+        whatYouWillLearn: [
+          'The difference between imperative UIKit and declarative SwiftUI.',
+          'Why SwiftUI reduces UI synchronization bugs.',
+          'When teams still mix both frameworks.',
+        ],
+        bigIdea: 'UIKit is giving step-by-step driving directions (\'turn left, update label, hide spinner\'). SwiftUI is entering a destination (\'show the user profile when loaded\') and letting the framework handle the route.',
+        howItWorks: [
+          'UIKit mutates live view objects manually inside callbacks and delegate methods.',
+          'SwiftUI describes what the UI should look like for a given state struct.',
+          'Whenever @State changes, SwiftUI diffs and refreshes only the affected views.',
+        ],
+        exampleLanguage: 'swift',
+        exampleCode: 'struct CounterView: View {\n    @State private var count = 0\n\n    var body: some View {\n        Button("Tapped \\(count) times") { count += 1 }\n    }\n}',
+        commonMistakes: [
+          'Treating SwiftUI like a drop-in replacement for every legacy UIKit API without checking OS targets.',
+          'Storing mutable view logic inside massive view controllers in UIKit.',
+        ],
+        quickSummary: [
+          'SwiftUI is state-driven and ideal for modern iOS features.',
+          'UIKit remains useful for fine-grained control and older codebases.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Which paradigm best describes SwiftUI?',
+            options: [
+              'Declarative (UI is a function of state)',
+              'Imperative manual mutation',
+              'XML-based layout engine',
+            ],
+            correctIndex: 0,
+            explanation: 'SwiftUI computes the interface from current state rather than requiring manual view mutations.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'What triggers SwiftUI to re-evaluate a view\'s body?',
+            options: [
+              'A change to an observed state value like @State',
+              'Calling viewDidLoad() manually',
+              'Every network packet globally',
+            ],
+            correctIndex: 0,
+            explanation: 'Updating @State or other observed state tells SwiftUI to diff and refresh affected views.',
+          ),
+        ],
+      ),
       // DAILY_TOPICS_INSERT_HERE
     ];
   }
