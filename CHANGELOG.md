@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-25 (Day 3/30)
+
+### Daily Curriculum Update
+- Added [`Cross-Platform/react-native-bridge-vs-jsi.md`](./Cross-Platform/react-native-bridge-vs-jsi.md) — **React Native Bridge vs. JSI** (Intermediate, 5 min read).
+- Updated `Cross-Platform/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-24 (Day 2/30)
 
 ### Daily Curriculum Update

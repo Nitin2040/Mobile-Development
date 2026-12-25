@@ -534,6 +534,58 @@ const TOPICS = [
       }
     ]
   },
+    {
+    "id": "rn-bridge-vs-jsi",
+    "categoryId": "cross-platform",
+    "title": "React Native Bridge vs. JSI",
+    "fileName": "react-native-bridge-vs-jsi.md",
+    "summary": "How JavaScript talks to native Android and iOS APIs without JSON bottlenecks.",
+    "level": "Intermediate",
+    "readTimeMinutes": 5,
+    "whatYouWillLearn": [
+      "How the classic asynchronous JSON bridge worked.",
+      "How JSI (JavaScript Interface) enables direct synchronous calls.",
+      "Why the new architecture improves gestures and scrolling."
+    ],
+    "bigIdea": "The old bridge was like passing handwritten JSON notes through a mail slot. JSI gives JavaScript a direct phone line to native C++ objects with zero serialization delay.",
+    "howItWorks": [
+      "Legacy Bridge serialized messages to JSON, queued them asynchronously, and deserialized on the native side.",
+      "JSI exposes C++ HostObjects directly to the JavaScript engine (e.g., Hermes).",
+      "TurboModules and Fabric build on JSI for faster, synchronous-capable native calls."
+    ],
+    "exampleLanguage": "javascript",
+    "exampleCode": "// Conceptually, JSI lets JS invoke native methods directly without JSON queues\nconst screenWidth = global.nativeLayout.getWidth();\nconsole.log('Width:', screenWidth);",
+    "commonMistakes": [
+      "Assuming cross-platform JS always runs slower because of the legacy bridge.",
+      "Sending massive arrays across the old bridge on every scroll frame."
+    ],
+    "quickSummary": [
+      "The legacy bridge relied on asynchronous JSON serialization.",
+      "JSI removes serialization overhead by connecting JS directly to C++."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What was the main bottleneck of the legacy React Native bridge?",
+        "options": [
+          "Asynchronous JSON serialization and queuing",
+          "Lack of Android support",
+          "Inability to render text"
+        ],
+        "correctIndex": 0,
+        "explanation": "Frequent JSON encoding/decoding across threads caused latency in high-frequency UI updates."
+      },
+      {
+        "prompt": "What does JSI allow JavaScript to do directly?",
+        "options": [
+          "Hold references to C++ HostObjects and call native methods",
+          "Replace Swift with Python",
+          "Bypass device permissions"
+        ],
+        "correctIndex": 0,
+        "explanation": "JSI binds native C++ interfaces directly inside the JS runtime for low-overhead interop."
+      }
+    ]
+  },
   /* DAILY_TOPICS_INSERT_HERE */
 ];
 
