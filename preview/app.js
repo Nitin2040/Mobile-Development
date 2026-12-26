@@ -586,6 +586,58 @@ const TOPICS = [
       }
     ]
   },
+    {
+    "id": "arch-offline-first",
+    "categoryId": "app-architecture",
+    "title": "Offline-First Architecture",
+    "fileName": "offline-first-architecture.md",
+    "summary": "Designing mobile apps that read from local storage first and sync reliably.",
+    "level": "Intermediate",
+    "readTimeMinutes": 5,
+    "whatYouWillLearn": [
+      "Why mobile networks should be treated as unreliable by default.",
+      "The single-source-of-truth local database pattern.",
+      "How queued writes sync back when connectivity returns."
+    ],
+    "bigIdea": "A field reporter writes notes in a pocket notebook first, then emails the editor when signal returns. Offline-first apps treat local storage as the notebook and the server as the backup desk.",
+    "howItWorks": [
+      "UI always reads from the local cache or database, never waiting blindly on HTTP.",
+      "Background sync fetches fresh data, updates local storage, and triggers reactive UI updates.",
+      "User edits save locally with a pending flag and flush via a retry queue when online."
+    ],
+    "exampleLanguage": "dart",
+    "exampleCode": "Future<List<Article>> loadArticles() async {\n  final cached = await localDb.getArticles();\n  unawaited(syncFromServer()); // Refresh cache quietly\n  return cached;\n}",
+    "commonMistakes": [
+      "Showing blank spinners every time the user enters a tunnel or elevator.",
+      "Ignoring conflict resolution when the same record changes on two devices."
+    ],
+    "quickSummary": [
+      "Serve reads immediately from local storage (single source of truth).",
+      "Queue mutations and retry safely when connectivity resumes."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "In an offline-first app, where should the UI read data from first?",
+        "options": [
+          "The local database or cache",
+          "Only from a live REST call",
+          "Clipboard memory"
+        ],
+        "correctIndex": 0,
+        "explanation": "Reading locally makes apps feel instant and keeps them usable without a stable network."
+      },
+      {
+        "prompt": "How should user edits be handled while offline?",
+        "options": [
+          "Discard them immediately",
+          "Save locally and queue a background sync",
+          "Crash the app"
+        ],
+        "correctIndex": 1,
+        "explanation": "Persisting edits locally prevents data loss and lets a sync worker upload them later."
+      }
+    ]
+  },
   /* DAILY_TOPICS_INSERT_HERE */
 ];
 

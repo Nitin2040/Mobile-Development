@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-26 (Day 4/30)
+
+### Daily Curriculum Update
+- Added [`App-Architecture/offline-first-architecture.md`](./App-Architecture/offline-first-architecture.md) — **Offline-First Architecture** (Intermediate, 5 min read).
+- Updated `App-Architecture/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-25 (Day 3/30)
 
 ### Daily Curriculum Update
