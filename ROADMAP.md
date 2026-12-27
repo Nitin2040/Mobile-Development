@@ -43,7 +43,7 @@ Write concise, intuition-first `.md` guides following `Resources/TOPIC_TEMPLATE.
 - [x] `iOS/uikit-vs-swiftui.md`
 - [x] `Cross-Platform/react-native-bridge-vs-jsi.md`
 - [x] `App-Architecture/offline-first-architecture.md`
-- [ ] `Deployment/app-store-review-basics.md`
+- [x] `Deployment/app-store-review-basics.md`
 
 ---
 

@@ -638,6 +638,58 @@ const TOPICS = [
       }
     ]
   },
+    {
+    "id": "deploy-app-store-review",
+    "categoryId": "deployment",
+    "title": "App Store Review Basics",
+    "fileName": "app-store-review-basics.md",
+    "summary": "Key checks Google Play and Apple App Store reviewers run before launch.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The most common reasons mobile app submissions get rejected.",
+      "Why privacy labels and test credentials matter.",
+      "How staged rollouts limit post-launch risk."
+    ],
+    "bigIdea": "Submitting an app is like airport security: pack clean documents, label what you carry (privacy data), and make sure reviewers can unlock the suitcase (demo account) without guessing.",
+    "howItWorks": [
+      "Automated checks scan binaries for SDK compliance, malware, and missing permissions text.",
+      "Human reviewers test core flows, login screens, metadata accuracy, and crash stability.",
+      "Accurate privacy disclosures and clear release notes speed up approvals."
+    ],
+    "exampleLanguage": "text",
+    "exampleCode": "Pre-submission checklist:\n- No placeholder text or dead buttons\n- Valid demo login if auth is required\n- Accurate privacy policy & permission strings",
+    "commonMistakes": [
+      "Forgetting to provide a working demo account when the app requires sign-in.",
+      "Requesting invasive permissions (like background location) without explaining why."
+    ],
+    "quickSummary": [
+      "Treat reviewers like first-time users with zero context.",
+      "Use staged rollouts (e.g., 10% -> 50% -> 100%) to catch surprises early."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "What should you always include if your app requires signing in to explore features?",
+        "options": [
+          "A working demo/test account",
+          "Only screenshots",
+          "Hardcoded admin passwords in UI"
+        ],
+        "correctIndex": 0,
+        "explanation": "Reviewers must be able to test core functionality without registering with real personal accounts."
+      },
+      {
+        "prompt": "Why do teams use staged rollouts after store approval?",
+        "options": [
+          "To detect crashes early before 100% of users update",
+          "To bypass app review",
+          "To shrink APK size"
+        ],
+        "correctIndex": 0,
+        "explanation": "Gradual rollouts limit blast radius if a subtle production issue slips through testing."
+      }
+    ]
+  },
   /* DAILY_TOPICS_INSERT_HERE */
 ];
 

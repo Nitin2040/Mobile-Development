@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-27 (Day 5/30)
+
+### Daily Curriculum Update
+- Added [`Deployment/app-store-review-basics.md`](./Deployment/app-store-review-basics.md) — **App Store Review Basics** (Beginner, 4 min read).
+- Updated `Deployment/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-26 (Day 4/30)
 
 ### Daily Curriculum Update
