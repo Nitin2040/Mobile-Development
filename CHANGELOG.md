@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-28 (Day 6/30)
+
+### Daily Curriculum Update
+- Added [`UI-UX/mobile-accessibility-basics.md`](./UI-UX/mobile-accessibility-basics.md) — **Mobile Accessibility Basics** (Beginner, 4 min read).
+- Updated `UI-UX/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-27 (Day 5/30)
 
 ### Daily Curriculum Update

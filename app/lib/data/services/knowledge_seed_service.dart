@@ -716,6 +716,58 @@ flutter build ipa --release''',
           ),
         ],
       ),
+            KnowledgeTopic(
+        id: 'ui-mobile-accessibility',
+        categoryId: 'ui-ux',
+        title: 'Mobile Accessibility Basics',
+        fileName: 'mobile-accessibility-basics.md',
+        summary: 'Screen readers, contrast ratios, dynamic text scaling, and semantic labels.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 4,
+        whatYouWillLearn: [
+          'How TalkBack and VoiceOver navigate mobile UIs.',
+          'Why dynamic font scaling prevents clipped layouts.',
+          'How contrast and semantic labels improve usability for everyone.',
+        ],
+        bigIdea: 'Accessibility is like curb cuts on sidewalks — designed for wheelchairs, yet helpful for parents with strollers, travelers with luggage, and everyone using a phone in bright sunlight.',
+        howItWorks: [
+          'Screen readers announce each control\'s semantic label, role, and state.',
+          'Users can increase system text size globally; avoid fixed-height text containers.',
+          'Aim for at least 4.5:1 contrast for normal body text against its background.',
+        ],
+        exampleLanguage: 'dart',
+        exampleCode: 'IconButton(\n  onPressed: onToggleBookmark,\n  tooltip: \'Bookmark topic\', // Read aloud by screen readers\n  icon: const Icon(Icons.bookmark_border),\n)',
+        commonMistakes: [
+          'Relying solely on red/green color without text or icon indicators.',
+          'Giving icon-only buttons no semantic label or tooltip.',
+        ],
+        quickSummary: [
+          'Label every icon-only action clearly for TalkBack and VoiceOver.',
+          'Test layouts with large system font sizes and high contrast.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'What is the minimum recommended contrast ratio for normal body text?',
+            options: [
+              '1.5:1',
+              '4.5:1',
+              '12:1',
+            ],
+            correctIndex: 1,
+            explanation: 'WCAG AA recommends at least 4.5:1 contrast for normal-sized text readability.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'Why should icon-only buttons always include a tooltip or semantic label?',
+            options: [
+              'So screen readers announce what the button does',
+              'To make icons render faster',
+              'To change button colors',
+            ],
+            correctIndex: 0,
+            explanation: 'Without a label, VoiceOver or TalkBack can only announce an unlabelled button.',
+          ),
+        ],
+      ),
       // DAILY_TOPICS_INSERT_HERE
     ];
   }
