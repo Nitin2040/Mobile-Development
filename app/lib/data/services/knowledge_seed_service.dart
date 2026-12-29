@@ -768,6 +768,57 @@ flutter build ipa --release''',
           ),
         ],
       ),
+            KnowledgeTopic(
+        id: 'res-learning-roadmap',
+        categoryId: 'resources',
+        title: '4-Week Beginner Study Path',
+        fileName: 'learning-roadmap.md',
+        summary: 'A structured month-long plan to master mobile fundamentals.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 3,
+        whatYouWillLearn: [
+          'A clear weekly sequence through all seven hub categories.',
+          'How to pair reading concepts with self-check quizzes.',
+        ],
+        bigIdea: 'Trying to learn Android, iOS, architecture, and deployment simultaneously feels overwhelming. A calm weekly sequence turns fundamentals into intuition.',
+        howItWorks: [
+          'Week 1: Platform lifecycles (Android Activity Lifecycle, Main Thread, iOS ARC, UIKit vs. SwiftUI).',
+          'Week 2: Cross-platform models (Flutter Widget Tree, React Native JSI) and UI/UX basics.',
+          'Week 3: Architecture & data (MVVM, Offline-First, State Management, APIs).',
+          'Week 4: Performance & shipping (APK/AAB/IPA, App Signing, Store Review, Frame Rate).',
+        ],
+        exampleLanguage: 'text',
+        exampleCode: 'Daily habit (10 min):\n1. Read 1 concept guide\n2. Write 1 takeaway note\n3. Complete the 2-question quiz',
+        commonMistakes: [
+          'Jumping straight into complex frameworks before understanding lifecycles and threads.',
+        ],
+        quickSummary: [
+          'Consistency beats marathon cramming — 10 focused minutes a day works wonders.',
+          'Explain concepts in your own words to lock them in.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Which topic is best studied first before diving into complex app architecture?',
+            options: [
+              'Platform lifecycles and the UI thread',
+              'Micro-optimizing release flags',
+              'Custom shader math',
+            ],
+            correctIndex: 0,
+            explanation: 'Understanding lifecycles and the main thread makes architecture decisions immediately clear.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'What reinforces a concept most effectively after reading it?',
+            options: [
+              'Testing yourself and writing a short summary in your own words',
+              'Closing the tab immediately',
+              'Memorizing random API names',
+            ],
+            correctIndex: 0,
+            explanation: 'Active recall (quizzes and notes) cements mental models far better than passive rereading.',
+          ),
+        ],
+      ),
       // DAILY_TOPICS_INSERT_HERE
     ];
   }

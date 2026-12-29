@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-29 (Day 7/30)
+
+### Daily Curriculum Update
+- Added [`Resources/learning-roadmap.md`](./Resources/learning-roadmap.md) — **4-Week Beginner Study Path** (Beginner, 3 min read).
+- Updated `Resources/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-28 (Day 6/30)
 
 ### Daily Curriculum Update
