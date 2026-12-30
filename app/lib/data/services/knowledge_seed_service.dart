@@ -819,6 +819,58 @@ flutter build ipa --release''',
           ),
         ],
       ),
+            KnowledgeTopic(
+        id: 'res-android-vs-ios-terms',
+        categoryId: 'resources',
+        title: 'Android vs. iOS Terminology',
+        fileName: 'android-vs-ios-terminology.md',
+        summary: 'Side-by-side cheat sheet mapping equivalent concepts across platforms.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 3,
+        whatYouWillLearn: [
+          'Equivalent UI, layout, storage, and store concepts between Android and iOS.',
+          'How to translate tutorials between both ecosystems effortlessly.',
+        ],
+        bigIdea: 'Android and iOS speak different dialects for the exact same engineering ideas — once you hold a translation table, learning the second platform is twice as fast.',
+        howItWorks: [
+          'Density unit: Android dp <-> iOS pt.',
+          'Declarative UI: Jetpack Compose <-> SwiftUI.',
+          'Store binary: AAB / APK <-> IPA.',
+          'Local preferences: DataStore / SharedPreferences <-> UserDefaults.',
+          'Screen reader: TalkBack <-> VoiceOver.',
+        ],
+        exampleLanguage: 'text',
+        exampleCode: 'Android            | iOS\n-------------------+-------------------\nJetpack Compose    | SwiftUI\nGoogle Play (AAB)  | App Store (IPA)\nTalkBack           | VoiceOver\ndp (density px)    | pt (points)',
+        commonMistakes: [
+          'Assuming a concept does not exist on the other platform just because its name differs.',
+        ],
+        quickSummary: [
+          'Learn the underlying pattern once, then map the platform-specific name.',
+          'Keep this table handy when reading cross-platform docs.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'What is the iOS equivalent of Android\'s Jetpack Compose?',
+            options: [
+              'SwiftUI',
+              'TestFlight',
+              'CoreData',
+            ],
+            correctIndex: 0,
+            explanation: 'Both Jetpack Compose and SwiftUI are modern declarative UI toolkits.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'What is the iOS equivalent of Android\'s dp (density-independent pixel)?',
+            options: [
+              'pt (point)',
+              'em',
+              'fps',
+            ],
+            correctIndex: 0,
+            explanation: 'Both dp on Android and pt on iOS scale consistently across screen densities.',
+          ),
+        ],
+      ),
       // DAILY_TOPICS_INSERT_HERE
     ];
   }

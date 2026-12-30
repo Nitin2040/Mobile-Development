@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-30 (Day 8/30)
+
+### Daily Curriculum Update
+- Added [`Resources/android-vs-ios-terminology.md`](./Resources/android-vs-ios-terminology.md) — **Android vs. iOS Terminology** (Beginner, 3 min read).
+- Updated `Resources/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-29 (Day 7/30)
 
 ### Daily Curriculum Update
