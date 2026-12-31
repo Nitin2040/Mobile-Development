@@ -871,6 +871,57 @@ flutter build ipa --release''',
           ),
         ],
       ),
+            KnowledgeTopic(
+        id: 'android-fragment-vs-activity',
+        categoryId: 'android',
+        title: 'Fragment vs. Activity',
+        fileName: 'fragment-vs-activity.md',
+        summary: 'How Android separates full-screen containers from reusable UI pieces.',
+        level: TopicLevel.beginner,
+        readTimeMinutes: 4,
+        whatYouWillLearn: [
+          'The role of an Activity versus a Fragment.',
+          'Why single-Activity architecture became popular.',
+          'How Fragments complicate lifecycles with a separate view lifecycle.',
+        ],
+        bigIdea: 'An Activity is a theater stage; Fragments are modular scene backdrops that can slide in, swap out, or appear side-by-side on tablets without rebuilding the entire theater.',
+        howItWorks: [
+          'An Activity hosts the window and connects to the Android OS.',
+          'A Fragment lives inside an Activity and represents a reusable slice of UI.',
+          'Modern Compose apps often use one Activity and swap Composable screens directly.',
+        ],
+        exampleLanguage: 'kotlin',
+        exampleCode: '// Modern Android apps often prefer a single Activity host:\nclass MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent { MyApp() }\n    }\n}',
+        commonMistakes: [
+          'Using the Fragment lifecycle instead of viewLifecycleOwner when observing UI streams.',
+        ],
+        quickSummary: [
+          'Activities represent OS-level entry windows; Fragments encapsulate modular UI.',
+          'In Jetpack Compose, Composables replace most Fragment use cases.',
+        ],
+        quizQuestions: [
+          TopicQuizQuestion(
+            prompt: 'Can a Fragment exist completely on its own without a host Activity?',
+            options: [
+              'No, it must live inside an Activity',
+              'Yes, like a standalone OS app',
+              'Only on Android tablets',
+            ],
+            correctIndex: 0,
+            explanation: 'Fragments are hosted within an Activity\'s window and lifecycle.',
+          ),
+          TopicQuizQuestion(
+            prompt: 'What often replaces multiple Fragments in modern Jetpack Compose apps?',
+            options: [
+              'A single Activity hosting Composable destinations',
+              'Static XML files',
+              'Background Services',
+            ],
+            correctIndex: 0,
+            explanation: 'Single-Activity architecture with Navigation Compose simplifies lifecycle handling.',
+          ),
+        ],
+      ),
       // DAILY_TOPICS_INSERT_HERE
     ];
   }

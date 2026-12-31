@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2026-12-31 (Day 9/30)
+
+### Daily Curriculum Update
+- Added [`Android/fragment-vs-activity.md`](./Android/fragment-vs-activity.md) — **Fragment vs. Activity** (Beginner, 4 min read).
+- Updated `Android/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-30 (Day 8/30)
 
 ### Daily Curriculum Update
