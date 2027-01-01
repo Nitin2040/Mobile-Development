@@ -55,3 +55,4 @@ Write concise, intuition-first `.md` guides following `Resources/TOPIC_TEMPLATE.
 - [ ] Add accessibility audit checklist in `UI-UX/mobile-accessibility-basics.md`
 - [ ] Add Flutter bottom-navigation tabs (`Quiz`, `Contribute`, `Progress`) mirroring `preview/`
 - [x] Day 9: `Android/fragment-vs-activity.md` — Fragment vs. Activity
+- [x] Day 10: `iOS/ios-app-lifecycle.md` — iOS App Lifecycle

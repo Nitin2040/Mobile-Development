@@ -2,6 +2,13 @@
 
 All notable daily updates to the **Mobile Development Knowledge Hub** are recorded here.
 
+## 2027-01-01 (Day 10/30)
+
+### Daily Curriculum Update
+- Added [`iOS/ios-app-lifecycle.md`](./iOS/ios-app-lifecycle.md) — **iOS App Lifecycle** (Beginner, 4 min read).
+- Updated `iOS/README.md` index table.
+- Synced topic + 2 self-check quiz questions to both `app/` and `preview/`.
+
 ## 2026-12-31 (Day 9/30)
 
 ### Daily Curriculum Update

@@ -896,6 +896,57 @@ const TOPICS = [
       }
     ]
   },
+    {
+    "id": "ios-app-lifecycle",
+    "categoryId": "ios",
+    "title": "iOS App Lifecycle",
+    "fileName": "ios-app-lifecycle.md",
+    "summary": "Understanding Active, Inactive, Background, and Suspended app states.",
+    "level": "Beginner",
+    "readTimeMinutes": 4,
+    "whatYouWillLearn": [
+      "The five core execution states of an iOS app.",
+      "What happens when a user swipes home or receives a call.",
+      "How SwiftUI observes lifecycle changes with scenePhase."
+    ],
+    "bigIdea": "An iOS app is like a lamp with a dimmer switch: full brightness when active, dimmed briefly during interruptions, tucked in a drawer when backgrounded, and unplugged in Suspended mode.",
+    "howItWorks": [
+      "Not Running -> Inactive (transition/interruption) -> Active (foreground input).",
+      "Background: App runs brief finite tasks after leaving the screen.",
+      "Suspended: Kept frozen in RAM with zero CPU; OS can purge it anytime for memory."
+    ],
+    "exampleLanguage": "swift",
+    "exampleCode": "@Environment(\\.scenePhase) private var scenePhase\n\n// React cleanly when scenePhase transitions to .background or .active",
+    "commonMistakes": [
+      "Expecting timers or long loops to keep running indefinitely after entering Background."
+    ],
+    "quickSummary": [
+      "Save user edits when transitioning out of Active state.",
+      "Suspended apps can be terminated silently whenever iOS needs memory."
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "In which iOS state does the app stay in memory while executing zero code?",
+        "options": [
+          "Suspended",
+          "Active",
+          "Not Running"
+        ],
+        "correctIndex": 0,
+        "explanation": "iOS freezes backgrounded apps in the Suspended state to save battery until resumed or purged."
+      },
+      {
+        "prompt": "Which SwiftUI environment value tracks foreground/background transitions?",
+        "options": [
+          "scenePhase",
+          "appBrightness",
+          "memoryCount"
+        ],
+        "correctIndex": 0,
+        "explanation": "@Environment(\\.scenePhase) reports .active, .inactive, and .background changes."
+      }
+    ]
+  },
   /* DAILY_TOPICS_INSERT_HERE */
 ];
 
